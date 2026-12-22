@@ -23,32 +23,55 @@ from email.utils import parsedate_to_datetime
 
 # (来源名, RSS地址, 格式 rss/atom, 过滤模式 all=全收 / ai=只收AI相关标题)
 FEEDS = [
+    # 官方一手
+    ("OpenAI 官方", "https://openai.com/news/rss.xml", "rss", "all"),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml", "rss", "all"),
+    # 中文 AI 垂直与科技媒体
     ("量子位", "https://www.qbitai.com/feed", "rss", "all"),
+    ("新智元", "https://www.aiera.com.cn/feed/", "rss", "all"),
+    ("雷峰网", "https://www.leiphone.com/feed", "rss", "ai"),
     ("IT之家", "https://www.ithome.com/rss/", "rss", "ai"),
     ("cnBeta", "https://www.cnbeta.com.tw/backend.php", "rss", "ai"),
     ("爱范儿", "https://www.ifanr.com/feed", "rss", "ai"),
+    ("InfoQ", "https://www.infoq.cn/feed", "rss", "ai"),
+    ("开源中国", "https://www.oschina.net/news/rss", "rss", "ai"),
+    ("钛媒体", "https://www.tmtpost.com/rss.xml", "rss", "ai"),
     ("Google新闻", "https://news.google.com/rss/search?q=" +
-     urllib.parse.quote("人工智能 OR 大模型 OR OpenAI OR 生成式AI") +
+     urllib.parse.quote("人工智能 OR 大模型 OR OpenAI OR 生成式AI OR AI芯片 OR AI智能体") +
      "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "all"),
-    ("具身智能·中文", "https://news.google.com/rss/search?q=" +
-     urllib.parse.quote("具身智能 OR 人形机器人 OR 机器人大模型 OR 宇树 OR 智元机器人") +
-     "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "all"),
-    ("具身智能·英文", "https://news.google.com/rss/search?q=" +
-     urllib.parse.quote('"embodied AI" OR "humanoid robot" OR robotics') +
-     "&hl=en-US&gl=US&ceid=US:en", "rss", "all"),
+    # 海外 AI 垂直与一线科技媒体
     ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/",
      "rss", "all"),
     ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
      "atom", "all"),
+    ("MIT Technology Review",
+     "https://www.technologyreview.com/topic/artificial-intelligence/feed/", "rss", "all"),
+    ("Ars Technica", "https://arstechnica.com/ai/feed/", "rss", "all"),
+    ("The Decoder", "https://the-decoder.com/feed/", "rss", "all"),
+    ("MarkTechPost", "https://www.marktechpost.com/feed/", "rss", "all"),
+    ("Wired", "https://www.wired.com/feed/tag/ai/latest/rss", "rss", "all"),
 ]
+
+# 来源权威性加分：官方一手 +4，AI 垂直/深度媒体 +2
+SOURCE_AUTHORITY = {
+    "OpenAI 官方": 4,
+    "Google DeepMind": 4,
+    "量子位": 2,
+    "新智元": 2,
+    "雷峰网": 2,
+    "MIT Technology Review": 2,
+    "Ars Technica": 2,
+    "The Decoder": 2,
+    "MarkTechPost": 2,
+}
 
 # AI 标题关键词（用于过滤综合科技源）
 AI_KEYWORDS = [
     "a.i.", "人工智能", "大模型", "aigc", "生成式", "智能体", "agent",
     "llm", "openai", "chatgpt", "gpt", "deepseek", "copilot", "gemini",
-    "claude", "anthropic", "英伟达", "nvidia", "芯片", "算力", "机器人",
-    "robot", "机器学习", "深度学习", "多模态", "智能驾驶", "自动驾驶",
-    "人形机器人", "具身智能",
+    "claude", "anthropic", "英伟达", "nvidia", "芯片", "算力", "数据中心",
+    "机器学习", "深度学习", "多模态", "智能驾驶", "自动驾驶", "open-weight",
+    "foundation model", "reasoning model", "ai助手", "ai 助手",
 ]
 
 # 新闻时效（小时）：只保留最近 N 小时内的新闻
@@ -57,6 +80,10 @@ HOURS_BACK = 48
 MAX_PER_FEED = 10
 # 最终晨报最多展示条数（克制数量，保证每个板块都有代表性内容）
 MAX_TOTAL = 24
+# 单一来源最多入选 3 条，英文新闻最多 6 条
+MAX_PER_SOURCE_FINAL = 3
+MAX_ENGLISH = 6
+ENGLISH_MIN_SCORE = 10
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "reports")
@@ -66,56 +93,80 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 
-# 分类关键词（按顺序匹配，命中即归属）
+# 分类按“先识别强主题，再归入产品与行业”的顺序匹配
 CATEGORIES = [
-    ("具身智能", ["具身智能", "人形机器人", "机器人", "robot", "humanoid",
-                  "机械臂", "机器狗", "灵巧手", "vla", "宇树", "智元",
-                  "优必选", "波士顿动力", "optimus", "figure ai", "傅利叶",
-                  "星动纪元", "逐际动力", "银河通用"]),
-    ("融资与并购", ["融资", "投资", "收购", "并购", "ipo", "上市", "估值",
-                    "pre-a", "a轮", "b轮", "c轮", "资金", "美元", "亿元"]),
-    ("产品与发布", ["发布", "推出", "上线", "开源", "上新", "公测", "更新",
-                    "亮相", "曝光", "开卖", "发售"]),
-    ("模型与研究", ["模型", "论文", "基准", "参数", "训练", "推理",
-                    "benchmark", "多模态", "开源权重", "研究", "算法"]),
-    ("政策与监管", ["政策", "监管", "法规", "立法", "合规", "法案", "治理",
-                    "安全", "禁令", "审查"]),
+    ("政策与安全", ["政策", "监管", "法规", "立法", "合规", "法案", "禁令",
+                    "出口管制", "起诉", "诉讼", "lawsuit", "版权", "copyright",
+                    "隐私", "privacy", "安全", "漏洞", "恶意", "欺诈", "审查",
+                    "deepfake", "深度伪造"]),
+    ("算力与芯片", ["芯片", "算力", "数据中心", "晶圆", "制程", "gpu", "hbm",
+                    "英伟达", "nvidia", "amd", "intel", "英特尔", "台积电", "tsmc",
+                    "半导体", "服务器", "云计算", "超算", "data center", "chip",
+                    "semiconductor", "blackwell", "rubin"]),
+    ("模型与前沿", ["大模型", "模型", "llm", "open-weight", "foundation model",
+                    "frontier model", "开源权重", "论文", "研究", "benchmark", "基准",
+                    "训练", "推理", "多模态", "llama", "qwen", "通义千问", "mistral",
+                    "sora", "deepseek-v", "gpt-", "gemini 3", "gemini 4",
+                    "opus", "sonnet"]),
+    ("公司与资本", ["融资", "投资", "收购", "并购", "ipo", "上市", "招股", "估值",
+                    "财报", "营收", "利润", "亏损", "市值", "股价", "裁员", "辞职",
+                    "离职", " ceo", "战略合作", "funding", "raised", "acquisition",
+                    "public debut", "earnings", "revenue"]),
+    ("AI 产品与智能体", ["智能体", "agent", "助手", "copilot", "chatgpt", "app",
+                        "应用", "产品", "功能", "上线", "公测", "发布", "推出", "更新",
+                        "编程", "coding", "工作流", "浏览器", "搜索", "办公", "客服"]),
+    ("AI 行业与落地", ["落地", "行业", "制造", "医疗", "教育", "金融", "零售",
+                      "汽车", "能源", "农业", "合作", "部署", "采用", "生态",
+                      "智驾", "自动驾驶"]),
 ]
-DEFAULT_CATEGORY = "行业动态"
+DEFAULT_CATEGORY = "AI 行业与落地"
 
 # 每日 24 条的板块基础配额；缺额由其他板块的高分新闻递补
 CATEGORY_QUOTAS = {
-    "具身智能": 5,
-    "融资与并购": 4,
-    "产品与发布": 5,
-    "模型与研究": 4,
-    "政策与监管": 3,
-    "行业动态": 3,
+    "模型与前沿": 5,
+    "AI 产品与智能体": 4,
+    "算力与芯片": 4,
+    "公司与资本": 5,
+    "政策与安全": 4,
+    "AI 行业与落地": 2,
 }
 
 # ---------------- 重磅评分 ----------------
 
-# 行业重磅玩家：出现在标题/摘要中 +3 分
+# 行业重要玩家：单条新闻的大厂光环最多 +6，避免普通大厂新闻霸榜
 BIG_NAMES = [
     "openai", "chatgpt", "gpt", "sora", "谷歌", "google", "gemini", "deepmind",
     "微软", "microsoft", "copilot", "苹果", "apple", "英伟达", "nvidia", "meta",
     "deepseek", "anthropic", "claude", "xai", "grok", "马斯克", "musk",
     "特斯拉", "tesla", "亚马逊", "amazon", "华为", "阿里", "腾讯", "字节",
     "百度", "小米", "台积电", "tsmc", "amd", "intel", "英特尔", "高通",
-    "奥特曼", "altman", "黄仁勋", "扎克伯格", "宇树", "智元", "优必选",
-    "波士顿动力", "figure ai", "apptronik", "agility", "银河通用", "傅利叶",
+    "奥特曼", "altman", "黄仁勋", "扎克伯格", "月之暗面", "kimi", "智谱",
+    "minimax", "mistral", "cohere", "hugging face",
 ]
 
-# 重磅事件关键词：(关键词, 分值)
+# 事件分量：突出模型、资本、政策和算力，普通更新/量产不再获得高分
 HOT_KEYWORDS = [
-    ("发布", 2), ("推出", 2), ("开源", 3), ("突破", 3), ("首次", 3),
-    ("融资", 2), ("收购", 3), ("并购", 3), ("上市", 3), ("ipo", 3),
-    ("亿美元", 4), ("亿元", 3), ("万亿", 4), ("估值", 3),
-    ("禁止", 3), ("禁令", 3), ("监管", 2), ("法案", 3), ("泄露", 3),
-    ("辞职", 3), ("离职", 3), ("裁员", 3), (" ceo", 2),
-    ("超越", 2), ("击败", 3), ("碾压", 3), ("革命", 3), ("紧急", 3),
-    ("宕机", 2), ("中断", 2), ("事故", 3), ("警告", 2),
-    ("量产", 3), ("交付", 2), ("订单", 2), ("落地", 2),
+    ("新模型", 5), ("基础模型", 5), ("frontier model", 5),
+    ("开源权重", 6), ("open-weight", 5), ("开源", 4), ("突破", 4),
+    ("首次", 3), ("论文", 3), ("研究", 2), ("benchmark", 2), ("基准", 2),
+    ("发布", 3), ("推出", 2), ("上线", 1), ("公测", 1),
+    ("融资", 2), ("收购", 5), ("并购", 5), ("上市", 5), ("ipo", 5),
+    ("招股", 5), ("估值", 3), ("亿美元", 4), ("亿元", 2), ("万亿", 4),
+    ("政策", 3), ("监管", 4), ("法规", 4), ("立法", 5), ("法案", 5),
+    ("禁令", 4), ("出口管制", 5), ("起诉", 4), ("诉讼", 4),
+    ("版权", 3), ("隐私", 3), ("泄露", 4), ("安全事件", 4),
+    ("辞职", 3), ("离职", 3), ("裁员", 4), (" ceo", 1),
+    ("宕机", 3), ("中断", 3), ("事故", 4), ("警告", 2),
+    ("量产", 1), ("交付", 1), ("订单", 1), ("落地", 1),
+]
+
+PROMOTION_KEYWORDS = [
+    "优惠", "降价", "促销", "国补", "到手价", "起售价", "京东", "双11",
+    "618", "优惠券", "史低", "补贴", "开箱", "上手",
+]
+RUMOR_KEYWORDS = [
+    "据传", "传闻", "消息称", "爆料", "曝", "或将", "疑似", "reportedly",
+    "rumor", "rumour",
 ]
 
 # 重磅判定分数线：>= 此分在列表中带「重磅」角标
@@ -134,19 +185,33 @@ def is_roundup_title(title):
 
 
 def score_item(it):
-    """综合评分：大厂光环 + 事件分量 + 跨源热度，各项设上限防止长尾膨胀"""
+    """权威性 + 事件分量 + 跨源热度 + 时效性，并惩罚低价值内容"""
     text = (it["title"] + " " + it["desc"]).lower()
-    name_score = min(9, sum(3 for name in BIG_NAMES if name in text))
+    name_score = min(6, sum(3 for name in BIG_NAMES if name in text))
     event_score = min(12, sum(w for kw, w in HOT_KEYWORDS if kw in text))
-    heat_score = min(12, it.get("heat", 0) * 4)
-    score = name_score + event_score + heat_score
-    if it["cat"] == "融资与并购":
-        score += 2
-    elif it["cat"] == "政策与监管":
-        score += 1
+    heat_score = min(9, it.get("heat", 0) * 3)
+    authority_score = SOURCE_AUTHORITY.get(it["source"], 0)
+
+    freshness_score = 0
+    dt = it.get("dt")
+    if dt:
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        age_hours = (datetime.now(timezone.utc) - dt).total_seconds() / 3600
+        if age_hours <= 6:
+            freshness_score = 2
+        elif age_hours <= 12:
+            freshness_score = 1
+
+    score = (name_score + event_score + heat_score + authority_score
+             + freshness_score)
     if is_roundup_title(it["title"]):
-        score = max(0, score - 8)
-    return score
+        score -= 10
+    if any(kw in text for kw in PROMOTION_KEYWORDS):
+        score -= 10
+    if any(kw in text for kw in RUMOR_KEYWORDS):
+        score -= 3
+    return max(0, score)
 
 # ---------------- 工具函数 ----------------
 
@@ -222,12 +287,12 @@ def clean_summary(title, desc, limit=150):
                 and re.match(r"[A-Za-z]", result[limit])):
             truncated = re.sub(r"\s+\S*$", "", truncated)
         result = truncated.rstrip("，,；;：:、 ") + "…"
-    return result
+    return result.rstrip(" #")
 
 
 def strip_source_suffix(title):
-    """去掉 Google News 标题里的 ' - 来源名' 后缀"""
-    return re.sub(r"\s*[-–—]\s*[^\-–—]{1,40}$", "", title).strip()
+    """只去掉 Google News 的 ' - 来源名'，避免误删 GPT-5.x 等型号"""
+    return re.sub(r"\s+[-–—]\s+[^\-–—]{1,40}$", "", title).strip()
 
 
 def parse_date(text):
@@ -269,8 +334,17 @@ def fetch_feed(url):
 
 
 def parse_feed(xml_data, kind):
-    """解析 RSS/Atom，返回 [(title, link, desc, dt), ...]"""
-    root = ET.fromstring(xml_data)
+    """解析 RSS/Atom，对媒体源的非法 UTF-8 字节和未转义 & 做容错"""
+    try:
+        root = ET.fromstring(xml_data)
+    except ET.ParseError:
+        text = xml_data.decode("utf-8", errors="replace")
+        text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
+        text = re.sub(
+            r"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)",
+            "&amp;", text,
+        )
+        root = ET.fromstring(text)
     if kind == "atom":
         ns = {"a": "http://www.w3.org/2005/Atom"}
         out = []
@@ -355,25 +429,68 @@ def topic_key(title):
     return None
 
 
+MODEL_PATTERNS = [
+    r"(?<![a-z])gpt[-\s](?:\d+(?:\.\d+)*|[a-z]+)",
+    r"(?<![a-z])(?:opus|sonnet|haiku)\s*\d+(?:\.\d+)*",
+    r"(?<![a-z])gemini(?:\s+[a-z]+)?\s*\d+(?:\.\d+)*",
+    r"(?<![a-z])deepseek[-\s]?v?\d+(?:\.\d+)*",
+    r"(?<![a-z])llama[-\s]?\d+(?:\.\d+)*",
+    r"(?<![a-z])qwen[-\s]?\d+(?:\.\d+)*",
+    r"(?<![a-z])kimi[-\s]?k?\d+(?:\.\d+)*",
+    r"(?<![a-z])grok[-\s]?\d+(?:\.\d+)*",
+]
+
+
+def event_keys(title):
+    """具体型号可跨标题合并；普通发布仍不做同公司激进去重"""
+    text = clean_text(title).lower()
+    keys = set()
+    for pattern in MODEL_PATTERNS:
+        for match in re.finditer(pattern, text):
+            model = re.sub(r"[\s-]+", "", match.group(0))
+            keys.add(("model", model))
+    topic = topic_key(title)
+    if topic:
+        keys.add(("topic",) + topic)
+    return keys
+
+
+def is_chinese_title(title):
+    return bool(re.search(r"[\u4e00-\u9fff]", title))
+
+
+def english_allowed(it):
+    """英文只保留高分、多源或官方来源的重要事件"""
+    return (it["score"] >= ENGLISH_MIN_SCORE or it["heat"] > 0
+            or SOURCE_AUTHORITY.get(it["source"]) == 4)
+
+
 def select_balanced_news(items):
-    """先按板块配额选高分新闻，再用剩余高分新闻补足总数"""
+    """板块配额 + 来源上限 + 英文上限，缺额由高分新闻递补"""
     def quality_key(it):
         timestamp = it["dt"].timestamp() if it["dt"] else 0
         return it["score"], timestamp
 
-    # 同一公司同一资本/法律事件只保留最高分报道，热度累加到保留项
+    def dedup_key(it):
+        timestamp = it["dt"].timestamp() if it["dt"] else 0
+        # 同一事件优先保留中文报道，再比较评分和时间
+        return 1 if is_chinese_title(it["title"]) else 0, it["score"], timestamp
+
+    # 同一具体型号或同一资本/法律事件只保留一篇，热度累加到保留项
     deduped = []
-    topic_keepers = {}
-    for it in sorted(items, key=quality_key, reverse=True):
-        key = topic_key(it["title"])
-        if key and key in topic_keepers:
-            keeper = topic_keepers[key]
+    event_keepers = {}
+    for it in sorted(items, key=dedup_key, reverse=True):
+        keys = event_keys(it["title"])
+        keeper = next((event_keepers[k] for k in keys if k in event_keepers), None)
+        if keeper is not None:
             keeper["heat"] += 1
             keeper["score"] = score_item(keeper)
             keeper["hot"] = keeper["score"] >= HOT_THRESHOLD
+            for key in keys:
+                event_keepers.setdefault(key, keeper)
             continue
-        if key:
-            topic_keepers[key] = it
+        for key in keys:
+            event_keepers[key] = it
         deduped.append(it)
 
     groups = {}
@@ -381,20 +498,44 @@ def select_balanced_news(items):
         groups.setdefault(it["cat"], []).append(it)
 
     selected = []
+    selected_ids = set()
+    source_counts = {}
+    english_count = 0
+
+    def try_add(it):
+        nonlocal english_count
+        if (id(it) in selected_ids or len(selected) >= MAX_TOTAL
+                or source_counts.get(it["source"], 0) >= MAX_PER_SOURCE_FINAL):
+            return False
+        chinese = is_chinese_title(it["title"])
+        if not chinese:
+            if english_count >= MAX_ENGLISH or not english_allowed(it):
+                return False
+            english_count += 1
+        selected.append(it)
+        selected_ids.add(id(it))
+        source_counts[it["source"]] = source_counts.get(it["source"], 0) + 1
+        return True
+
     for cat, quota in CATEGORY_QUOTAS.items():
         group = sorted(groups.get(cat, []), key=quality_key, reverse=True)
-        selected.extend(group[:quota])
+        added = 0
+        for it in group:
+            if added >= quota:
+                break
+            if try_add(it):
+                added += 1
 
-    if len(selected) < MAX_TOTAL:
-        chosen = {id(it) for it in selected}
-        leftovers = sorted((it for it in deduped if id(it) not in chosen),
-                           key=quality_key, reverse=True)
-        selected.extend(leftovers[:MAX_TOTAL - len(selected)])
+    # 配额没填满时，从剩余高分新闻中补足，仍遵守来源和语言上限
+    for it in sorted(deduped, key=quality_key, reverse=True):
+        if len(selected) >= MAX_TOTAL:
+            break
+        try_add(it)
 
     # 展示仍按时间倒序；头条在渲染时单独按评分排序
     selected.sort(key=lambda x: x["dt"] or datetime.min.replace(tzinfo=timezone.utc),
                   reverse=True)
-    return selected[:MAX_TOTAL]
+    return selected
 
 
 def collect_news():
@@ -403,10 +544,17 @@ def collect_news():
     all_items = []
 
     for name, url, kind, mode in FEEDS:
-        try:
-            items = parse_feed(fetch_feed(url), kind)
-        except Exception as e:
-            print(f"  [警告] 源「{name}」抓取失败: {e}")
+        items = None
+        for attempt in range(2):
+            try:
+                items = parse_feed(fetch_feed(url), kind)
+                break
+            except Exception as e:
+                if attempt == 0:
+                    time.sleep(0.6)
+                    continue
+                print(f"  [警告] 源「{name}」抓取失败: {e}")
+        if items is None:
             continue
         kept = 0
         for title, link, desc, dt in items:
@@ -445,8 +593,7 @@ def collect_news():
     all_items.sort(key=lambda x: x["dt"] or datetime.min.replace(tzinfo=timezone.utc),
                    reverse=True)
     for it in all_items:
-        it["cat"] = ("具身智能" if it["source"].startswith("具身智能")
-                     else classify(it["title"], it["desc"]))
+        it["cat"] = classify(it["title"], it["desc"])
         it["score"] = score_item(it)
         it["hot"] = it["score"] >= HOT_THRESHOLD
         del it["_nt"]
@@ -461,8 +608,8 @@ def fmt_time(dt):
     return dt.astimezone().strftime("%m-%d %H:%M")
 
 
-def news_card(it, idx=0, variant=""):
-    """液态玻璃新闻卡片；variant=embodied-card 时用于深色专区"""
+def news_card(it, idx=0):
+    """液态玻璃新闻卡片"""
     title = html.escape(it["title"])
     desc = html.escape(it["desc"])
     desc_html = f'<p class="news-desc">{desc}</p>' if desc else ""
@@ -471,7 +618,7 @@ def news_card(it, idx=0, variant=""):
     source = html.escape(it["source"])
     hot = '<span class="hot-label">重磅</span>' if it["hot"] else ""
     return f"""
-      <a class="news-card{no_desc} {variant}" href="{link}" target="_blank" rel="noopener"
+      <a class="news-card{no_desc}" href="{link}" target="_blank" rel="noopener"
          style="animation-delay:{min(idx * 0.035, 0.45):.3f}s">
         <div class="card-top"><span class="card-index">{idx:02d}</span>{hot}</div>
         <h3 class="news-title">{title}</h3>
@@ -534,49 +681,34 @@ def render_html(news, now):
       </div>
     </section>"""
 
-    # 头条不重复出现；具身智能独立成区
+    # 头条不重复出现，其余按 AI 大事分类展示
     cats = {}
     for it in news:
         if id(it) not in headline_ids:
             cats.setdefault(it["cat"], []).append(it)
 
-    embodied_html = ""
-    embodied = cats.get("具身智能", [])
-    if embodied:
-        embodied_cards = "".join(news_card(it, i, "embodied-card")
-                                 for i, it in enumerate(embodied, 1))
-        embodied_html = f"""
-    <section class="embodied-section" id="embodied">
-      <div class="embodied-aura" aria-hidden="true"></div>
-      <div class="section-heading embodied-heading">
-        <div><div class="section-kicker">EMBODIED INTELLIGENCE</div>
-          <h2>具身智能。</h2><p class="embodied-sub">让 AI 走进物理世界。</p></div>
-        <p>{len(embodied)} 条专题更新</p>
-      </div>
-      <div class="embodied-grid">{embodied_cards}</div>
-    </section>"""
-
-    section_en = {
-        "融资与并购": "CAPITAL & M&A",
-        "产品与发布": "PRODUCTS & RELEASES",
-        "模型与研究": "MODELS & RESEARCH",
-        "政策与监管": "POLICY & REGULATION",
-        "行业动态": "INDUSTRY PULSE",
+    section_meta = {
+        "模型与前沿": ("MODELS & FRONTIER", "models"),
+        "AI 产品与智能体": ("PRODUCTS & AGENTS", "products"),
+        "算力与芯片": ("COMPUTE & CHIPS", "compute"),
+        "公司与资本": ("COMPANIES & CAPITAL", "capital"),
+        "政策与安全": ("POLICY & SAFETY", "policy"),
+        "AI 行业与落地": ("INDUSTRY & ADOPTION", "industry"),
     }
     sections = []
-    ordered = [c for c, _ in CATEGORIES if c != "具身智能"] + [DEFAULT_CATEGORY]
     idx = 0
-    for cat in ordered:
+    for cat in CATEGORY_QUOTAS:
         if cat not in cats:
             continue
         cards = []
         for it in cats[cat]:
             idx += 1
             cards.append(news_card(it, idx))
+        english_label, anchor = section_meta[cat]
         sections.append(f"""
-    <section class="news-section">
+    <section class="news-section" id="{anchor}">
       <div class="section-heading">
-        <div><div class="section-kicker">{section_en[cat]}</div><h2>{cat}。</h2></div>
+        <div><div class="section-kicker">{english_label}</div><h2>{cat}。</h2></div>
         <p>{len(cats[cat])} 条更新</p>
       </div>
       <div class="news-grid">{"".join(cards)}</div>
@@ -821,25 +953,7 @@ def render_html(news, now):
   }}
   .side-story:hover {{ transform: translateY(-4px); box-shadow: 0 22px 48px rgba(31,41,55,.12); }}
 
-  /* 具身智能：独立的深色液态玻璃专题 */
-  .embodied-section {{
-    position: relative; isolation: isolate; overflow: hidden;
-    scroll-margin-top: 90px; margin-bottom: 76px; padding: 40px; border-radius: 36px;
-    background: linear-gradient(145deg, rgba(9,14,20,.97), rgba(20,32,40,.95));
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 30px 80px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.1);
-  }}
-  .embodied-aura {{
-    position: absolute; z-index: -1; width: 720px; height: 720px; right: -260px; top: -360px;
-    border-radius: 50%; filter: blur(70px); opacity: .34;
-    background: radial-gradient(circle, #4cb6ae 0%, #32668a 42%, transparent 70%);
-  }}
-  .embodied-heading {{ position: relative; }}
-  .embodied-heading h2 {{ color: #f5f5f7; }}
-  .embodied-heading .section-kicker, .embodied-heading > p {{ color: #8b9aa8; }}
-  .embodied-sub {{ margin-top: 10px; font-size: 15px; color: #a7b1bb; }}
-  .embodied-grid {{ display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }}
-
+  /* 三列新闻流：轻量透明、清晰扫描 */
   /* 三列新闻流：轻量透明、清晰扫描 */
   .news-section {{ margin-bottom: 72px; scroll-margin-top: 90px; }}
   .news-grid {{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }}
@@ -881,26 +995,6 @@ def render_html(news, now):
     font-size: 10px; line-height: 1.4; color: #86868b;
   }}
   .score {{ flex: 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }}
-
-  .embodied-card {{
-    background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.055));
-    border-color: rgba(255,255,255,.12);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }}
-  .embodied-card:hover {{
-    background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.075));
-    border-color: rgba(255,255,255,.22); box-shadow: 0 16px 36px rgba(0,0,0,.2);
-  }}
-  .embodied-card .news-title {{ color: #f5f5f7; }}
-  .embodied-card .news-desc {{ color: #a7b1bb; }}
-  .embodied-card .card-index {{ color: #788693; }}
-  .embodied-card .hot-label {{
-    color: #ffd60a; background: rgba(255,214,10,.08); border-color: rgba(255,214,10,.16);
-  }}
-  .embodied-card .card-link {{ color: #71c7ff; }}
-  .embodied-card .card-bottom {{ color: #7f8b96; border-top-color: rgba(255,255,255,.08); }}
 
   footer {{
     max-width: 1180px; margin: 0 auto; padding: 28px 28px 48px;
@@ -946,8 +1040,7 @@ def render_html(news, now):
     .lead-story {{ min-height: 440px; padding: 28px; border-radius: 28px; }}
     .lead-story .story-title {{ margin-top: 54px; font-size: 32px; }}
     .side-stories {{ grid-template-columns: 1fr; }}
-    .embodied-section {{ padding: 26px 18px; border-radius: 28px; margin-bottom: 56px; }}
-    .embodied-grid, .news-grid {{ grid-template-columns: 1fr; }}
+    .news-grid {{ grid-template-columns: 1fr; }}
     .news-section {{ margin-bottom: 56px; }}
     .news-card {{ min-height: 260px; }}
     footer {{ padding: 24px 20px 40px; }}
@@ -960,7 +1053,6 @@ def render_html(news, now):
   }}
   @supports not (backdrop-filter: blur(20px)) {{
     .nav-glass, .brief-panel, .side-story, .news-card {{ background: rgba(255,255,255,.94); }}
-    .embodied-card {{ background: #1c2830; }}
   }}
 </style>
 </head>
@@ -972,7 +1064,7 @@ def render_html(news, now):
   <div class="nav-glass">
     <a class="brand" href="#top"><span class="brand-mark">AI</span><span>晨报</span></a>
     <div class="nav-links">
-      <a href="#headlines">头条</a><a href="#embodied">具身智能</a><a href="#news">全部动态</a>
+      <a href="#headlines">头条</a><a href="#models">模型前沿</a><a href="#compute">算力芯片</a><a href="#news">全部动态</a>
     </div>
     <span class="nav-date">{now.strftime("%m.%d")} · {weekday}</span>
   </div>
@@ -983,7 +1075,7 @@ def render_html(news, now):
     <div class="hero-copy">
       <div class="eyebrow"><span class="status-dot"></span>AI DAILY BRIEF</div>
       <h1>今日 AI<span class="hero-period">。</span></h1>
-      <p>从模型到机器人，<br>重要的事，先看这里。</p>
+      <p>模型、算力与产业大事，<br>今天只看重要的。</p>
     </div>
     <aside class="brief-panel glass">
       <div class="brief-label">TODAY AT A GLANCE</div>
@@ -997,7 +1089,6 @@ def render_html(news, now):
     </aside>
   </header>
   {headline_section}
-  {embodied_html}
   <div id="news"></div>
   {body}
 </main>
@@ -1005,13 +1096,13 @@ def render_html(news, now):
 <footer>
   <div class="footer-row"><span>AI 晨报 · 由 ai_daily_report.py 自动生成</span>
     <span>{now.strftime("%Y-%m-%d %H:%M:%S")}</span></div>
-  <div>重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
-    数据来自量子位、IT之家、Google 新闻、TechCrunch 等公开 RSS 来源</div>
+  <div>重磅指数 = 来源权威性 + 事件分量 + 跨源热度 + 时效性 ·
+    数据来自 OpenAI / DeepMind 官方及中外 AI、科技媒体公开 RSS</div>
 </footer>
 <script>
   (() => {{
     const dock = document.querySelector('.nav-glass');
-    const darkZones = Array.from(document.querySelectorAll('.lead-story, .embodied-section'));
+    const darkZones = Array.from(document.querySelectorAll('.lead-story'));
     let ticking = false;
 
     const updateDockTheme = () => {{
