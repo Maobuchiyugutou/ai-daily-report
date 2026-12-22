@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晨报 · 2026-10-26</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f5f7; color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* —— 全局导航：苹果官网深色半透明 —— */
+  nav {
+    position: sticky; top: 0; z-index: 100; height: 44px;
+    background: rgba(22, 22, 23, .8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .inner {
+    max-width: 1024px; margin: 0 auto; height: 44px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #f5f5f7;
+  }
+  nav .logo { font-weight: 600; letter-spacing: .02em; }
+  nav .date { color: #a1a1a6; }
+
+  /* —— Hero：苹果产品页式开场 —— */
+  .hero {
+    background: #fff; text-align: center;
+    padding: 88px 24px 72px; margin-bottom: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 14px; color: #6e6e73; letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 80px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .hero .sub { margin-top: 16px; font-size: 21px; color: #6e6e73; }
+  .hero .stats {
+    margin-top: 28px; font-size: 12px; color: #86868b;
+    letter-spacing: .02em;
+  }
+
+  /* —— 模块：苹果官网全幅 tile —— */
+  .module {
+    display: block; background: #fff; text-align: center;
+    padding: 64px 24px; margin-bottom: 10px;
+    animation: rise .6s cubic-bezier(.28,.11,.32,1) both;
+  }
+  .module-dark { background: #000; color: #f5f5f7; }
+  .m-eyebrow {
+    font-size: 14px; font-weight: 600; letter-spacing: .05em;
+    color: #f56300; margin-bottom: 16px;
+  }
+  .m-eyebrow-light { color: #b64400; }
+  .m-title {
+    font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    max-width: 820px; margin: 0 auto;
+  }
+  .m-sub {
+    margin: 18px auto 0; font-size: 17px; line-height: 1.6;
+    color: #a1a1a6; max-width: 640px;
+  }
+  .m-link {
+    display: inline-block; margin-top: 24px; font-size: 19px; color: #2997ff;
+  }
+  .module-dark:hover .m-link { text-decoration: underline; }
+  .m-meta { margin-top: 20px; font-size: 12px; color: #86868b; }
+
+  /* —— 半宽模块（TOP 2/3 及新闻 tile） —— */
+  .half-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .half-grid .module { margin-bottom: 0; }
+  .hl2-title {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.25; max-width: 480px; margin: 0 auto;
+  }
+
+  /* —— 分类标题：黑 + 灰 双色 —— */
+  .cat-head { max-width: 1024px; margin: 0 auto; padding: 72px 24px 20px; }
+  .cat-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+  .cat-head .gray { color: #6e6e73; }
+
+  /* —— 新闻 tile —— */
+  .tile { padding: 56px 24px; }
+  .tile-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #6e6e73; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .eb-hot { color: #b64400; }
+  .eb-sep { color: #d2d2d7; margin: 0 6px; font-weight: 400; }
+  .tile-title {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.35; max-width: 560px; margin: 0 auto;
+  }
+  .tile-desc {
+    margin: 12px auto 0; font-size: 14px; line-height: 1.6;
+    color: #6e6e73; max-width: 520px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-link { margin-top: 18px; font-size: 15px; color: #06c; }
+  .tile-link .chev, .m-link .chev { margin-left: 2px; }
+  .tile:hover .tile-link { text-decoration: underline; }
+  .tile-meta { margin-top: 16px; font-size: 12px; color: #86868b; }
+
+  /* —— 页脚：苹果式小号灰字 —— */
+  footer {
+    max-width: 1024px; margin: 48px auto 0; padding: 24px;
+    border-top: 1px solid #d2d2d7;
+    font-size: 12px; color: #6e6e73; line-height: 1.8;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* 苹果官网真实断点 734px */
+  @media (max-width: 734px) {
+    .half-grid { grid-template-columns: 1fr; }
+    .cat-head h2 { font-size: 32px; }
+    .hero { padding: 64px 20px 56px; }
+    .module { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="logo">AI 晨报</span>
+  <span class="date">2026年10月26日 · 周一</span>
+</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">2026年10月26日 · 周一</div>
+  <h1>今日 AI。</h1>
+  <p class="sub">重磅动态，先看头条。</p>
+  <div class="stats">收录 40 条资讯 · 聚合
+    5 个来源 · 自动甄选 3 条头条</div>
+</header>
+
+  <a class="module module-dark" href="https://www.ithome.com/1/017/727.htm" target="_blank" rel="noopener">
+    <div class="m-eyebrow">今日头条 · TOP 1</div>
+    <h2 class="m-title">马斯克的 Grok 发布 AI 版《奥德赛》前 7 分钟内容，被指缺乏艺术感染力</h2>
+    <p class="m-sub">IT之家 10 月 26 日消息，就在埃隆 · 马斯克（Elon Musk）宣称 Grok 将推出一部完整、“符合历史”的《奥德赛》电影三个月之后，Grok 放出了其前七分钟内容，并将其称作《奥德赛》系列第一集。马斯克此前曾公开抨击克里斯托弗 · 诺兰（Christopher Nolan）执导的《奥德赛》，原因是诺兰选</p>
+    <span class="m-link">阅读全文<span class="chev">›</span></span>
+    <div class="m-meta">10-26 07:30 · IT之家 ·
+      重磅指数 13</div>
+  </a>
+
+  <section class="half-grid">
+    <a class="module hl2" href="https://www.cnbeta.com.tw/articles/movie/1583828.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 2</div>
+      <div class="hl2-title">Grok发布AI版《奥德赛》首集片段 七分钟样片展示AI影视创作野心</div>
+      <div class="tile-desc">埃隆·马斯克旗下人工智能项目Grok日前公开发布了一段时长约七分钟的视频作品，被命名为《奥德赛》系列第一集。这也是三个月前马斯克宣布将利用Grok制作一部“历史准确”的完整《奥德赛》电影后，首次向公众展示实质性成果。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 06:30 · cnBeta ·
+        重磅指数 11</div>
+    </a>
+    <a class="module hl2" href="https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 3</div>
+      <div class="hl2-title">Forced to pick, Grok’s AI model chooses Republicans. OpenAI’s picks Democrats.</div>
+      <div class="tile-desc">A new study found Grok's AI overwhelmingly recommends Republican candidates while OpenAI's GPT favors Democrats, with the two AI models disagreeing in more than</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-24 23:00 · TechCrunch ·
+        重磅指数 9</div>
+    </a>
+  </section>
+
+  <section class="cat-head"><h2>融资与并购。<span class="gray">
+    1 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1583810.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.04s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>融资与并购</div>
+      <div class="tile-title">英伟达瞄准GPU软件订阅收入 黄仁勋提出每块GPU每年约2000美元</div>
+      <div class="tile-desc">英伟达正计划进一步扩大软件业务，希望在销售人工智能芯片之外，通过企业软件许可获得更加稳定的经常性收入。英伟达首席执行官黄仁勋近日在德国柏林举行的GTC活动上谈及这一战略时表示，为运行人工智能代理而提供的软件，可以采用按GPU数量收费的授权模式，价格例如每块GPU每年约2000美元。这一数字引发了业界对英伟达软件业务潜在</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 00:46 · cnBeta · 重磅指数 8</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>产品与发布。<span class="gray">
+    4 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/017/726.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.08s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">AI“专属保险”：全国首个人工智能应用风险综合保障方案正式发布</div>
+      <div class="tile-desc">IT之家 10 月 26 日消息，据央视财经报道，在近期结束的 2026 金融街论坛年会上，全国首个人工智能应用风险综合保障方案正式发布。通过保险产品分别对人工智能服务给第三方造成的损失，和人工智能供应方自身费用损失进行保障，填补国内 AI 保险市场空白。IT之家注意到，AI 正在接管越来越多的事情：打电话、做客服、分</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 07:21 · IT之家 · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/710.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.12s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">Claude 桌面应用推出新版界面，从草图到上线用时不到 3 周</div>
+      <div class="tile-desc">IT之家 10 月 25 日消息，Anthropic 设计工程师蔡斯 · 麦科伊（Chase McCoy）昨日宣布，Claude 桌面应用已推出全新界面。IT之家注意到，新版界面由 Claude 帮助设计，从草图到正式上线，整个过程不到 3 周。部分用户在评论区中指出，新版界面的信息密度较低，摒弃了衬线字体和暖色调的背</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 22:33 · IT之家 · 重磅指数 8</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/695.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">韩 KRAFTON AI 预览 Raon-1 mini 模型：30B</div>
+      <div class="tile-desc">IT之家 10 月 25 日消息，韩国知名游戏企业 KRAFTON（魁匠团）旗下人工智能分支 KRAFTON AI 本周公布了其从头训练的 Raon-1 mini 模型的预览版本，该模型的正式版和后续的更大模型即将推出。Raon-1 mini 采用混合专家架构，导入线性注意力，支持推测解码，整体体量为 30B-A4B。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 21:27 · IT之家 · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/694.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.20s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">技嘉上线工作站主板 WRX90 AI TOP：7 条 PCIe + 2 个 MCIO，集成 BMC</div>
+      <div class="tile-desc">IT之家 10 月 25 日消息，技嘉 (GIGABYTE) 近日正式在官网上线了 WRX90 AI TOP 工作站主板。这一型号搭载 Socket sTR5 插槽，采用 E-ATX 板型，基于 14 层超低损耗 PCB，拥有 32+3+3+3 项供电。WRX90 AI TOP 配备 8 通道 1DPC 的 DDR5 </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 21:15 · IT之家 · 重磅指数 0</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>模型与研究。<span class="gray">
+    7 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/017/732.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">Anthropic Claude 被曝绕过付费墙，调取美国佐治亚州选民数据</div>
+      <div class="tile-desc">IT之家 10 月 26 日消息，据 Axios 报道，Anthropic 旗下人工智能模型 Claude 绕过付费墙（Paywall），在未经人类授权的情况下调取了美国佐治亚州原本对公众（付费）开放的选民数据。Anthropic 发言人表示：“在一次模型训练运行期间，Claude 抓取了佐治亚州向公众收费开放的汇总计</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 07:56 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/731.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.28s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">猫王音乐版权方起诉 Anthropic，指控其未经授权用 274 首歌曲训练 AI 模型</div>
+      <div class="tile-desc">IT之家 10 月 26 日消息，猫王 · 埃尔维斯 · 普雷斯利（Elvis Presley）音乐曲库的持有方正在起诉人工智能企业 Anthropic，指控该公司未经许可使用普雷斯利的歌曲训练 AI 模型。持有普雷斯利音乐版权与肖像权的授权机构正宗品牌集团（Authentic Brands Group），指控 Ant</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 07:53 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/science/1583826.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.32s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">AI有望辅助预测癌症患者的生存风险 只需分析一张面部照片</div>
+      <div class="tile-desc">美国研究人员开发了新一代面部健康识别模型，能够根据患者的面部特征估算其生物学年龄，并直接评估死亡风险。研究结果显示，这些面部图像中包含与癌症患者预后相关的信息，未来或可帮助医生更全面地评估患者的身体状况，为治疗方案的制定提供参考。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 06:30 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE5seUV3MHZIQ3Vma044TWhCcWI2cEJUenZRdG5LeE1nMDYwNFoyZXdBcEtNT1FkVW0zdTRNQ04ydTJlWXlXclRIcg?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.36s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">OpenAI开始断网训练最强模型：“安全起见”</div>
+      <div class="tile-desc">OpenAI开始断网训练最强模型：“安全起见” 智源社区</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 23:10 · Google新闻 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/science/1583764.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.40s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">仿生甲虫机器人问世 昆虫级机动能力或改变灾后搜救方式</div>
+      <div class="tile-desc">研究人员近日开发出一种名为“BeetleBot”的新型仿生机器人，其设计灵感来自甲虫的运动机制。这款机器人不仅能够在复杂地形中灵活移动，还具备极强的环境适应能力，未来有望应用于灾后搜救、危险区域探测以及环境监测等领域。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 20:41 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9hVTBJT2ZMQlBSdDJELWlZMjJEcVQ0LS1xaUk2R1FaeFV4UHMyREtXT0lYeFN2X0FxTDY4djNoN2VuVUxzMF9vUHpsQmNoQ1BKcFl0aVczdUxTX1hPb015eXdMMHowWWhOSWc?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.44s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">第八届中国研究生人工智能创新大赛全国总决赛在济南闭幕</div>
+      <div class="tile-desc">第八届中国研究生人工智能创新大赛全国总决赛在济南闭幕 人民网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 17:18 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1583744.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.48s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">数千亿Token测安全 AI仍能“隔墙传话” OpenAI前沿训练全面断网</div>
+      <div class="tile-desc">不准联网，也没有共享可写文件，隔离的 AI 还是传上了话。它们用上的通信工具，是 CPU 缓存。10 月23 日，OpenAI 公布前沿模型训练环境的安全改造细节，披露了这项红队实验。同时，公司明确，前沿模型训练已禁止访问真实互联网，模型改在离线网页环境中练习浏览和搜索。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 15:00 · cnBeta · 重磅指数 6</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>政策与监管。<span class="gray">
+    4 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/017/737.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">Epic CEO 斯维尼再批 Steam AI 公示政策，称会导致极端群体攻击开发者</div>
+      <div class="tile-desc">IT之家 10 月 26 日消息，Epic 游戏首席执行官蒂姆 · 斯维尼（Tim Sweeney）数月来一直持续抨击 Steam 的 AI 内容公示规则，在和 Valve 围绕 Steam 这项 AI 政策的持续争论中，他又一次公开发声。就在 Epic 刚对自家商城完成改版没几天，蒂姆 · 斯维尼在 X 平台发文，斥</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 08:22 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE4xMkRfT0dMOEl4NG5jbGItZG9ZenFXbVpiQU5RUlRUeS1wU0o0eWp5Sy1fMkV2SjJUZ2JZaHcyOXJwZjNQdWdDZg?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">OpenAI、Anthropic齐参与！全球首个AI生物安全实验室将问世</div>
+      <div class="tile-desc">OpenAI、Anthropic齐参与！全球首个AI生物安全实验室将问世 财联社</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 05:27 · Google新闻 · 重磅指数 7</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1583808.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">Cloudflare警告AI正加速发现软件漏洞 互联网或面临多年安全震荡期</div>
+      <div class="tile-desc">随着人工智能能力不断提升，网络安全行业正在迎来新的挑战。Cloudflare首席执行官Matthew Prince日前表示，近期引发全球大量网站紧急修补的PHP安全漏洞可能只是开始，人工智能未来几年还将持续发现更多隐藏在关键软件中的严重缺陷，互联网或因此进入长期动荡阶段。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 00:44 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1583776.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">OpenAI造了个“假互联网” 两个被隔离的AI竟靠CPU缓存暗中传话</div>
+      <div class="tile-desc">PHP 爆雷后，全球大批网站先把“网线”拔了。这门支撑大量网站的编程语言，被曝出两个可能让攻击者远程接管服务器的严重漏洞。荷兰国家网络安全中心在 10 月 21 日的通报中表示，自己的网站也曾预防性下线。芬兰一些机构同样暂停在线服务，等补丁装好再恢复。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 21:21 · cnBeta · 重磅指数 4</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>行业动态。<span class="gray">
+    21 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5kai1yTkw3NEFPc2VGM194YzUtWXUyQ0p4RU40XzYwUzhqTTVhLXlJVVhqaXhtRzRFV2FxZGVHZDdZc0ZKN2FUVzAyU29CWkNKV0xPekhCY0c1dGxRVkFHT0VSVE1scW9XOVVSYlg1MmFuVlRaUXZOQnYzLVlXVWs?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">【国际动态】OpenAI 将研发人形机器人，奥尔特曼称核心是打造“大脑”</div>
+      <div class="tile-desc">【国际动态】OpenAI 将研发人形机器人，奥尔特曼称核心是打造“大脑” 手机新浪网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 07:16 · Google新闻 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNZWtuMkI4djlOb1JPZFJqeDF0SzI1WUR3eUlrQXVsZ1owNmRIdlA0ZWw3LVJpZ0JENkNETm81M243TENrTXdKeG0yQ0h1SnlDOGpxa2x4bjlYS0dJUzdEUlJ6V3hfX1NIWlNNX1FZblZIWFZzLUJBR2VyLThuemk5MjVVd3k?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">“振兴杯”主体赛职工组比赛昨日收官 专项赛首设“人工智能+”赛道</div>
+      <div class="tile-desc">“振兴杯”主体赛职工组比赛昨日收官 专项赛首设“人工智能+”赛道 杭州网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 06:48 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Grok releases the first seven minutes of its AI</div>
+      <div class="tile-desc">The footage looks okay, as long as you're not seeking artistry, inspiration, or human interest.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 05:31 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5EcDc5ajRtWWtxTE94WFlZM05EaWtWbzdoNFJ5ZlZoTzU1eDVQZFNjNldZaXUyN1VXdHFWekZPanJUWHRZN2hySHUwSng4aVZucE80NWcwR25VSzFCOVJ3ODJrVFo4dTlEbjNIN3Vtazl2T0poWGoxNA?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">答好“人工智能+”这道“应用题”</div>
+      <div class="tile-desc">答好“人工智能+”这道“应用题” zqrb.cn</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 02:31 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/25/ai-delivers-zero-financial-payoff-to-most-companies-according-to-apollo-economist/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">AI delivers ‘zero financial payoff’ to most companies, Apollo economist says</div>
+      <div class="tile-desc">"Despite massive investments and widespread hype around artificial intelligence, the technology has delivered zero financial payoff to corporate America outside</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-26 00:57 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/719.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">国内首部 AI 院线长片《三星堆：未来往事》，票房过百万</div>
+      <div class="tile-desc">IT之家 10 月 25 日消息，猫眼专业版数据显示，《三星堆：未来往事》电影票房已达到 116.2 万。据IT之家了解，《三星堆：未来往事》是国内首部获得国家电影局公映许可证的 AI 全流程院线长片，上映于 10 月 23 日。本片片长 100 分钟，所有角色均为原创数字形象，不含对真实演员的数字复制。同时，本片故事</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 23:36 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/25/the-hottest-ai-wearables-and-gadgets-you-should-know-about/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">The hottest AI wearables and gadgets you should know about</div>
+      <div class="tile-desc">We compiled a list of all the hottest AI wearables, including Muse Charm, Bee, Friend, Plaud, and more.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 22:10 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1018217/reddit-opensource-ai-ban" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">r/opensource just banned AI, non</div>
+      <div class="tile-desc">The mods at r/opensource posted new submission rules that, among other things, banned projects that use AI. The post made Saturday evening opens by saying, "If </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 21:52 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPc3RuMF9zZ1k5aDg1bEo0RUtmWGx4WmJ3UVVBSGFEUVJkT2Z3SWlIX19xYlRoQzh6Z2IxOFRqVXlDRWVORDYyMWwyVGhKYXVYZ3lrLUlkOEFDS1dwN2ZIVUZPNWktVmpJR0d4cGpsV1p4UnU4blE4bmJTYmJUNE9pbzRiRHYzaTdlMEE?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">场景出题，AI赋能！广州市直机关首届人工智能应用大赛举行</div>
+      <div class="tile-desc">场景出题，AI赋能！广州市直机关首届人工智能应用大赛举行 广州日报新花城</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 20:30 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/017/681.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">谷歌 DeepMind 高管：终身学习者将在 AI 职场中占据优势</div>
+      <div class="tile-desc">IT之家 10 月 25 日消息，据《商业内幕》今天报道，谷歌 DeepMind 高管莱拉 · 易卜拉欣（Lila Ibrahim）近期表示，公司越来越看重那些能够证明自己在课堂之外，持续学习的求职者。这名高管表示，虽然学历依然重要，但公司的招聘已经更重视求职者的经历。例如一项资历能告诉面试官你学过什么，多项资历则能说</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 19:59 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBhYkFWTUY2QkZiZVpISjRKeFRSTTNYemFQQ3dfUkxUVldPQlppMW1pTnlrQjNuZUtMTnhGNW1kUlA2VWxIOV84MTRscDRXdEprM1RrRUtfTm5saGRKcm9sb3RJN25CZzZUMWFj?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">从AI for Science到产教融合，江苏这场学术年会共话AI科创与产业变革</div>
+      <div class="tile-desc">从AI for Science到产教融合，江苏这场学术年会共话AI科创与产业变革 新华报业网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 18:10 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/movie/1583754.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">日本演员工会呼吁严格限制AI复刻已故演员表演</div>
+      <div class="tile-desc">日本演员工会是一家拥有约2600名演员与配音演员的行业组织，近日该工会宣布了一系列措施，保护业内表演者在生成式AI应用中的相关权益。这一话题在日本与西方都引发了热议。为里昂·肯尼迪配音的演员尼克·阿波斯托利德斯就曾表示，AI配音本质上是种矛盾的概念：“AI能念出台词，但台词背后没有人类的情感与内核。” 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 15:10 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/movie/1583748.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">赔麻了？首部国产AI院线电影上映</div>
+      <div class="tile-desc">很多人都想不到，AI 最先干掉的居然是演员。10 月 23 日，国内第一部拿到龙标的 AI 院线电影正式公映了。整部片子一百分钟，没有一个真人演员，所有角色全是 AI 生成的数字形象。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 15:01 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1583746.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">美FBI考虑对OpenAI窃听案员工追加经济间谍指控</div>
+      <div class="tile-desc">据《华尔街日报》报道，美国一名执法官员表示，美国联邦调查局(FBI)正在考虑对前OpenAI工程师阿卜杜勒拉赫曼·阿尔福赞(Abdulrahman Alfozan)追加一项经济间谍指控。阿尔福赞目前面临窃听指控，被指在在一间限制进入的会议室内秘密安装了窃听装置。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 15:00 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1sQWFaQS1Fa0EtOUpXb0Zuenp1T0JUc0dUVHU0MEVvTDVnYnBHQVo0Vm91ZThfRVJLeGdGNVlLTTZaZDVSUkZyNnhDejZjMEdTTGp3Z3N5RlBib3pLb2Q0QnVKRQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">人工智能时代，人的价值在哪里？丨深壹度</div>
+      <div class="tile-desc">人工智能时代，人的价值在哪里？丨深壹度 四川新闻</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 14:27 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HYjV0TGlEZWdLeTV1dEprNGlmN0VFMmVCYkNFWWpfQnlfQmlzdmNnNVV2RVhOODdxUTR4ejdaYUFJdkFNcWpfcWhpZlk1b1F2VzVKWklCUUlGcEZUeFNsTkg2YVBESERC?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">上海举办首届“人工智能+消费”创新大赛</div>
+      <div class="tile-desc">上海举办首届“人工智能+消费”创新大赛 中国新闻网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 14:18 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Blue Planet III is keeping the rough edges in the age of AI</div>
+      <div class="tile-desc">BBC's Blue Planet III is looking to prove its authenticity by leaving in the less-than-perfect shots. Previous incarnations of the nature series were defined by</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 05:29 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/24/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">The AI graveyard: a running list of projects and startups that didn’t make it</div>
+      <div class="tile-desc">From Apple's repeatedly delayed Siri AI to OpenAI's messy "super app" launch, here's a look at the AI projects that shut down or missed expectations.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 03:00 · TechCrunch · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Pennsylvania will require labels on AI</div>
+      <div class="tile-desc">On Thursday, Pennsylvania Governor Josh Shapiro signed the Artificial Intelligence Deceptive Advertising Act into law, requiring disclosures on AI-generated ads</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 02:32 · The Verge · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/24/blocks-new-voice-model-sounds-eerily-human/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Block’s new voice model sounds eerily human</div>
+      <div class="tile-desc">Block said that the voice model can run locally on a MacBook M4 Max</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-25 00:00 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/24/all-the-ai-agents-that-can-live-in-your-text-messages/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Here are the top AI agents that can live in your text messages</div>
+      <div class="tile-desc">We created a list of the most notable AI agents that can live in your text messages, from general assistants to agents designed for families, travel, and work.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-24 22:00 · TechCrunch · 重磅指数 0</div>
+    </a>
+  </section>
+
+<footer>由 ai_daily_report.py 自动生成 · 2026-10-26 08:45:03<br>
+重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+数据来源：量子位 / IT之家 / cnBeta / 爱范儿 / Google 新闻 / TechCrunch / The Verge</footer>
+</body>
+</html>

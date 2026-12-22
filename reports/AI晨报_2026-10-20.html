@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晨报 · 2026-10-20</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f5f7; color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* —— 全局导航：苹果官网深色半透明 —— */
+  nav {
+    position: sticky; top: 0; z-index: 100; height: 44px;
+    background: rgba(22, 22, 23, .8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .inner {
+    max-width: 1024px; margin: 0 auto; height: 44px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #f5f5f7;
+  }
+  nav .logo { font-weight: 600; letter-spacing: .02em; }
+  nav .date { color: #a1a1a6; }
+
+  /* —— Hero：苹果产品页式开场 —— */
+  .hero {
+    background: #fff; text-align: center;
+    padding: 88px 24px 72px; margin-bottom: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 14px; color: #6e6e73; letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 80px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .hero .sub { margin-top: 16px; font-size: 21px; color: #6e6e73; }
+  .hero .stats {
+    margin-top: 28px; font-size: 12px; color: #86868b;
+    letter-spacing: .02em;
+  }
+
+  /* —— 模块：苹果官网全幅 tile —— */
+  .module {
+    display: block; background: #fff; text-align: center;
+    padding: 64px 24px; margin-bottom: 10px;
+    animation: rise .6s cubic-bezier(.28,.11,.32,1) both;
+  }
+  .module-dark { background: #000; color: #f5f5f7; }
+  .m-eyebrow {
+    font-size: 14px; font-weight: 600; letter-spacing: .05em;
+    color: #f56300; margin-bottom: 16px;
+  }
+  .m-eyebrow-light { color: #b64400; }
+  .m-title {
+    font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    max-width: 820px; margin: 0 auto;
+  }
+  .m-sub {
+    margin: 18px auto 0; font-size: 17px; line-height: 1.6;
+    color: #a1a1a6; max-width: 640px;
+  }
+  .m-link {
+    display: inline-block; margin-top: 24px; font-size: 19px; color: #2997ff;
+  }
+  .module-dark:hover .m-link { text-decoration: underline; }
+  .m-meta { margin-top: 20px; font-size: 12px; color: #86868b; }
+
+  /* —— 半宽模块（TOP 2/3 及新闻 tile） —— */
+  .half-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .half-grid .module { margin-bottom: 0; }
+  .hl2-title {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.25; max-width: 480px; margin: 0 auto;
+  }
+
+  /* —— 分类标题：黑 + 灰 双色 —— */
+  .cat-head { max-width: 1024px; margin: 0 auto; padding: 72px 24px 20px; }
+  .cat-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+  .cat-head .gray { color: #6e6e73; }
+
+  /* —— 新闻 tile —— */
+  .tile { padding: 56px 24px; }
+  .tile-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #6e6e73; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .eb-hot { color: #b64400; }
+  .eb-sep { color: #d2d2d7; margin: 0 6px; font-weight: 400; }
+  .tile-title {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.35; max-width: 560px; margin: 0 auto;
+  }
+  .tile-desc {
+    margin: 12px auto 0; font-size: 14px; line-height: 1.6;
+    color: #6e6e73; max-width: 520px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-link { margin-top: 18px; font-size: 15px; color: #06c; }
+  .tile-link .chev, .m-link .chev { margin-left: 2px; }
+  .tile:hover .tile-link { text-decoration: underline; }
+  .tile-meta { margin-top: 16px; font-size: 12px; color: #86868b; }
+
+  /* —— 页脚：苹果式小号灰字 —— */
+  footer {
+    max-width: 1024px; margin: 48px auto 0; padding: 24px;
+    border-top: 1px solid #d2d2d7;
+    font-size: 12px; color: #6e6e73; line-height: 1.8;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* 苹果官网真实断点 734px */
+  @media (max-width: 734px) {
+    .half-grid { grid-template-columns: 1fr; }
+    .cat-head h2 { font-size: 32px; }
+    .hero { padding: 64px 20px 56px; }
+    .module { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="logo">AI 晨报</span>
+  <span class="date">2026年10月20日 · 周二</span>
+</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">2026年10月20日 · 周二</div>
+  <h1>今日 AI。</h1>
+  <p class="sub">重磅动态，先看头条。</p>
+  <div class="stats">收录 40 条资讯 · 聚合
+    6 个来源 · 自动甄选 3 条头条</div>
+</header>
+
+  <a class="module module-dark" href="https://www.cnbeta.com.tw/articles/game/1582918.htm" target="_blank" rel="noopener">
+    <div class="m-eyebrow">今日头条 · TOP 1</div>
+    <h2 class="m-title">四个Gemini 4 Argon智能体首次全自主通关《我的世界》并击败末影龙</h2>
+    <p class="m-sub">Google DeepMind团队最新研究显示，四个基于Gemini 4 Argon模型运行的AI智能体，在没有任何人为操作辅助的情况下，首次成功完成《我的世界》（Minecraft）通关目标，并击败游戏最终Boss“末影龙”。 阅读全文</p>
+    <span class="m-link">阅读全文<span class="chev">›</span></span>
+    <div class="m-meta">10-19 18:36 · cnBeta ·
+      重磅指数 15</div>
+  </a>
+
+  <section class="half-grid">
+    <a class="module hl2" href="https://www.ithome.com/1/015/127.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 2</div>
+      <div class="hl2-title">英伟达黄仁勋：AI 发展不能急刹车，但必须装“安全带”</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，科技媒体 Android Headline 昨日（10 月 19 日）发布博文，报道称英伟达首席执行官黄仁勋在伦敦表示，反对以“急刹车”或严厉监管来限制 AI 发展，应该建立“安全带”，通过更智能的安全标准、监测机制和事故防范措施约束。黄仁勋将 AI 比作电网、供水系统等关键基础设施，</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:00 · IT之家 ·
+        重磅指数 13</div>
+    </a>
+    <a class="module hl2" href="https://www.ithome.com/1/015/217.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 3</div>
+      <div class="hl2-title">新石器完成近 4 亿美元 E 轮融资，消息称国家人工智能产业投资基金领投</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，自动驾驶科技公司新石器（Neolix）今日宣布正式完成 E 轮近 4 亿美元（IT之家注：现汇率约合 26.77 亿元人民币）融资。官方宣布，本轮融资由博裕投资与某国家级基金联合领投，高鹄资本担任本轮融资独家财务顾问。据界面新闻报道，投资圈知情人士透露，博裕投资和国家人工智能产业投资基</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:28 · IT之家 ·
+        重磅指数 11</div>
+    </a>
+  </section>
+
+  <section class="cat-head"><h2>融资与并购。<span class="gray">
+    1 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/015/218.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.04s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>融资与并购</div>
+      <div class="tile-title">消息称 Waymo 计划明年年底前将自动驾驶车队规模扩至目前 5 倍，达 2 万辆</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，据 Semafor 当地时间周一援引知情人士消息报道，Alphabet 旗下自动驾驶子公司 Waymo 计划利用本月早些时候筹集到的 50 亿美元（IT之家注：现汇率约合 334.68 亿元人民币）资金，在明年年底前将车队规模扩大至目前的 5 倍，达到 2 万辆。报道称，这家自动驾驶网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:29 · IT之家 · 重磅指数 9</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>产品与发布。<span class="gray">
+    2 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/015/219.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.08s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">奇瑞 CheryMind 垂域基础大模型亮相，为物理 AI 而生</div>
+      <div class="tile-desc">IT之家 10 月 20 日现场消息，在今日上午的 2026 奇瑞全球创新大会上，奇瑞 CheryMind 垂域基础大模型亮相，宣称该模型为物理 AI 而生。奇瑞宣称 6 万 + 员工每天都在使用 CheryMind，该模型已覆盖 200 + 业务场景，打通 400 + 企业系统，覆盖 700TB 企业知识、200PB</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:32 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/212.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.12s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">苹果收紧 App Store 开发者准则，严打 AI 不良内容与换皮“脱衣”应用</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，苹果于上周末收紧开发者准则，禁止两类应用：一类是利用 AI 生成冒犯性内容的应用；另一类是伪装成普通应用通过 App Store 审核，上架后变身脱衣类应用，或是重点展示相关功能的应用。苹果更新了准则中关于 AI 和用户生成内容的严苛条款，明确要求开发者必须设置充足的防范机制，对不良或</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:08 · IT之家 · 重磅指数 6</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>模型与研究。<span class="gray">
+    3 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9pS3QyVHRWbk5oX0hOT0c4bTJsQzhQdmJUMVgtY0hwckptQmhndDkxY2hWeXJIRUpUb1hKeE5aZUVHckE3MVVTRHUzaTBBZGFTUjVwTmFLVGFYMGFjMjNJUFhJNGI?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">生成式人工智能赋能原子力显微超分辨成像研究取得进展</div>
+      <div class="tile-desc">生成式人工智能赋能原子力显微超分辨成像研究取得进展 中国科学院</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 09:13 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9ycGNhWHctczVJRjVvbG4xNE5WVXlFWTk3dUF2TmNhc005TFI5YjZyR2NfNW45Y1R6ZE16QXp0a1pPekdDNU5vdkd4NS05Wm54WmpBdHMtQWRWOTl2NEJJWDhBUUVIR3V3czJlQnVmTl8?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.20s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">科技创新世界潮丨大模型竞争进入下半场：高质量数据成AI领域硬通货</div>
+      <div class="tile-desc">科技创新世界潮丨大模型竞争进入下半场：高质量数据成AI领域硬通货 中国科技网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 01:45 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1UUnl2SFpuOEpKaWtoQmtoSDV2WEJYTy1fUzZsRHNDaTd1SHRTazNCZ0dqTmtlTzJMNHhhQ2JmdGNmRUZfQW1xdk1CTzZsZWVCOGQtbWtLaERXV19n?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">深圳国际研究生院颜昊、康飞宇团队在人工智能驱动脂质材料设计与RNA递送领域取得新进展</div>
+      <div class="tile-desc">深圳国际研究生院颜昊、康飞宇团队在人工智能驱动脂质材料设计与RNA递送领域取得新进展 清华大学</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 18:10 · Google新闻 · 重磅指数 0</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>行业动态。<span class="gray">
+    31 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMickFVX3lxTE1kd3hXbGxVaWlNRndIUlQ3Qm5qeXBoZ0lhcTNER2hGeWZyQTdjZXdxX2s5WEktV0tMWnd6ZHlMOGVlZ1ZPQ0lNSnZHcE5RelBuZlU0RmNyNTVQd05yc1VmT2d0d2dfY1Fidjc3MzV0bWVHdw?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.28s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">“人工智能+软件”专项行动实施方案印发</div>
+      <div class="tile-desc">“人工智能+软件”专项行动实施方案印发 西藏自治区科学技术厅</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:35 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/216.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.32s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">奇瑞紫微芯片首秀：三大系列、五大封装，8 英寸晶圆进入量产阶段</div>
+      <div class="tile-desc">IT之家 10 月 20 日现场消息，在今日上午的 2026 奇瑞全球创新大会上，奇瑞紫微芯片迎来首秀。IT之家在大会现场了解到，奇瑞紫微芯片产品包括三大系列：C 系列中央计算芯片S 系列车规级碳化硅芯片M 系列车规级控制芯片其中，紫微 C100 中央计算芯片专为物理 AI 端侧部署设计，两颗 CPU 算力可达 100</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 11:26 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/199.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.36s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">尹同跃：奇瑞是一家“披着车企马甲”的 AI 科技公司，未来不敢用 AI 重构自己的企业将被淘汰</div>
+      <div class="tile-desc">IT之家 10 月 20 日现场消息，在今日上午的 2026 奇瑞全球创新大会上，奇瑞董事长尹同跃表示，奇瑞是一家“披着车企马甲”的 AI 科技公司。IT之家在大会现场了解到，尹同跃表示，AI 不仅重新定义了生产方式，也重新定义了、扩大了、模糊了企业边界、商业模式，一些岗位会被取代、会消失，一些行业会萎缩消失，但更多新</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:50 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/187.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.40s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">华为路由 X2 系列预售：书本设计、Wi‑Fi 7+、AI Mesh 组网，478 元起</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，华为路由 X2 系列今日开启预售，售价 478 元起：华为路由 X2（白色）：478 元华为路由 X2 双支装：888 元华为路由 X2 Pro（大地棕、橡木白、石纹灰）：588 元华为路由 X2 Pro 双支装（大地棕 & 橡木白）：1108 元华为路由 X2 系列支持 Wi-Fi </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:29 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/182.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.44s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">小米米家扫拖机器人 7 Max 开售：50℃ 热水喷淋定点拖地，首销到手价 4999 元起</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，小米米家扫拖机器人 7 Max 今日 10:00 正式开启预售，提供水箱版与薄嵌上下水版两个版本。IT之家附新品售价如下：水箱版：首销到手价 4999 元薄嵌上下水版：首销到手价 5299 元据小米官方介绍，米家扫拖机器人 7 Max 拥有米家目前最强的 6 cm 越障能力，可以轻松上</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:27 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiSFYzamJBZzZrSWFMdHRJTy1XTGFhdXRaQ0dLWXktU1BibUtrdDhVMnp5bHpBdDNMNGJjTzl5YkxqVmxsYmV4QWY5LWFjM0VpNTNHYQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.48s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">OpenAI发力人形机器人研发 将AI大脑作为核心突破口</div>
+      <div class="tile-desc">OpenAI发力人形机器人研发 将AI大脑作为核心突破口 第一财经</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:14 · Google新闻 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/015/128.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">酷派首款阔直板手机 Cool X Wide 开启预约：6.38 英寸 16:10 屏幕、联发科 Helio G99 芯片</div>
+      <div class="tile-desc">IT之家 10 月 20 日消息，酷派官方今日宣布，酷派首款阔直板手机 Cool X Wide 今日 10:00 起开启预约，具体价格暂未公布。这款新机搭载 6.38 英寸 16:10 屏幕，刷新率 90Hz；有鎏白、岩黑、嫣红三种配色可选，机身尺寸为 150.3×94.5×8.95mm，后置 5000 万像素摄像头。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 10:04 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE5remNrS2M4Mkp1NDJDdkxENFJMcGpQM3gtbVJXZF9Xb2oxTmtNRkZqV2pJNmdqZXF2UnJ3bjA4cUV2S3RZc01fSVI1Wmo?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">美国检方称：OpenAI被控窃听员工与沙特王室有联系</div>
+      <div class="tile-desc">美国检方称：OpenAI被控窃听员工与沙特王室有联系 凤凰网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 09:48 · Google新闻 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/mamdani-says-feds-have-abdicated-on-ai-urges-new-yorkers-to-push-back/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Mamdani says feds have abdicated on AI, urges New Yorkers to push back</div>
+      <div class="tile-desc">Mayor Zohran Mamdani said Monday night that New Yorkers must resist the narrative that an AI takeover is inevitable and demand regulations that protect the publ</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 09:27 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE1aRGNEWVRjOWo2UU56dDd6ekxOSENNUTZtM1ZPTEgweERiSXJIbXQwaHdIMmp3bENPS3JXNGZDSDZNNklOSmI5NldsUWZVZw?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">纵深推进“人工智能+制造”行动</div>
+      <div class="tile-desc">纵深推进“人工智能+制造”行动 川观新闻</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 09:23 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5uOU82WkdlR0I4WU1qZHRIdXhNUnRLVmdCb2VQYTM3anRjdWlVTFdSOTNMelFBXzlXR2IxaGx2Q09fWHV3eWRVOW1BUzRZOE50a2RGeVEtYVZlbURoZUM1eXNmc25xT0QyR19wZ3hnaFZDT2Zi?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">读懂新趋势：2026 人工智能产业十大关键词出炉</div>
+      <div class="tile-desc">读懂新趋势：2026 人工智能产业十大关键词出炉 通信世界网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 09:03 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBaZ1FzOEZLVVVpM1BQdXJrdlhaakFDcVlzZEJ1VFp5ZUhWNmpQaVUyWmVya2lnNUdpQTVKOF85SkdMdnpvUnN6OG80YlpVY3FIMkEyajRPVER4U3ljb1Z0dzVBNVhHczgyUUdjUFFpck81QS1COFdURHdhbmREVGc?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">外商上门洽谈 关注AI技术</div>
+      <div class="tile-desc">外商上门洽谈 关注AI技术 新浪网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 08:14 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/nscale-and-anthropic-are-reportedly-in-talks-for-yet-another-45-billion-compute-deal/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Nscale and Anthropic are reportedly in talks for yet another $45B compute deal</div>
+      <div class="tile-desc">If the deal goes through, it would be the latest in a long string of giant compute deals Anthropic has struck over the past year.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 07:39 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE4zNDl0eDlIVWMwNkZXXzFMSnVFZlN5M1E5WndNOUtSUm0teDNJYU9DQkRJellXWGhUeXRkLTdKRng4SlVNUVd1RVlUakRNT09VUExhQ2kyRDJRZ2dJclB4OEI0bjQyZw?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">工业和信息化部：加力推进人工智能产业发展和赋能制造业 以更实举措助力商品消费提质升级</div>
+      <div class="tile-desc">工业和信息化部：加力推进人工智能产业发展和赋能制造业 以更实举措助力商品消费提质升级 东方财富</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 07:27 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/embedded-ai-evaluators-wont-be-an-easy-solution-hugging-faces-policy-chief-says/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Embedded AI evaluators won’t be an easy solution, Hugging Face’s policy chief says</div>
+      <div class="tile-desc">The idea of embedded evaluators — in which supposedly "neutral" third-party observers are placed inside AI organizations — has been popularized over the last se</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 06:49 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/microsoft-says-ai-agents-are-like-insider-threats-as-frontier-models-cant-be-trusted/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>行业动态</div>
+      <div class="tile-title">Microsoft says AI agents are like insider threats as ‘frontier models can’t be trusted’</div>
+      <div class="tile-desc">Microsoft wants enterprises to closely watch the agents that employees use with systems not controlled by AI labs like OpenAI and Anthropic.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 06:04 · TechCrunch · 重磅指数 9</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/science/1013954/fossil-fuel-power-infrastructure-data-centers-report" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">The fossil fuel comeback is here</div>
+      <div class="tile-desc">The US is building more fossil fuel infrastructure than it has in a decade while renewable energy growth slows down, a new report shows. Electricity demand is a</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 05:48 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1014045/coreweave-stock-debt-sector-ai" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">CoreWeave’s debt is becoming the whole AI industry’s problem</div>
+      <div class="tile-desc">CoreWeave had a bad week last week. Its bonds slipped into distressed territory by a common definition - when investors demand 1,000 basis points more in yield </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 05:28 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/amazon-is-taking-its-biggest-shot-at-nvidia-yet-with-new-torchneuron-dev-tool/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Amazon is taking its biggest shot at Nvidia yet with new TorchNeuron dev tool</div>
+      <div class="tile-desc">Amazon wants to break Nvidia’s hold on PyTorch, the free toolkit used to build most AI apps, so that more developers run their apps on alternative chips like it</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 04:09 · TechCrunch · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/hackers-hit-ai-coding-tool-opencode-running-up-charges-on-users-ai-accounts/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Hackers hit AI coding tool OpenCode, running up charges on users’ AI accounts</div>
+      <div class="tile-desc">OpenCode is an open source AI coding agent that's become a popular alternative to Claude Code and Cursor. But hackers got into part of its online platform and s</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 03:28 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/tolan-snags-30m-for-its-ai-companion-that-helps-users-navigate-life/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Tolan snags $30M for its AI companion that helps users navigate life</div>
+      <div class="tile-desc">AI companion app Tolan has raised another $30 million after attracting more than 250,000 active users.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 03:00 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/replikas-founder-built-the-ai-assistant-she-pitched-at-disrupt-12-years-ago/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Replika’s founder built the AI assistant she pitched at Disrupt 12 years ago</div>
+      <div class="tile-desc">Eugenia Kuyda's newest startup Wabi is positioned to take advantage of an idea she had more than a decade ago. Wabi offers a personal AI assistant with a twist,</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 02:49 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/tenstorrent-hits-6-2b-valuation-to-scale-open-weight-ai-chips/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Tenstorrent hits $6.2B valuation to scale open</div>
+      <div class="tile-desc">After drawing acquisition interest earlier this year, the Nvidia challenger raised $1.5 billion to remain independent.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 02:37 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1013643/ai-agents-hack-john-deere-shark-ninja-cummins" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">A hacker broke into John Deere and SharkNinja with an army of AI agents</div>
+      <div class="tile-desc">A hacker broke into more than 100 websites using an army of AI agents that mostly operated on their own, according to findings from the AI security firm Norforg</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 01:33 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/19/people-are-using-ai-to-make-their-smart-tvs-dumb-again/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">People are using AI to make their smart TVs dumb again</div>
+      <div class="tile-desc">Fed up with ads, tracking, and sluggish interfaces, some smart TV owners are turning to AI agents to strip away bloatware and take back control of their TVs.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-20 00:13 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/podcast/1012839/pritzker-ai-privacy-data-centers-flock-congress-laws" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">JB Pritzker thinks AI could help us live to 100</div>
+      <div class="tile-desc">Today, I’m talking with Illinois Gov. JB Pritzker, who has a lot of thoughts about AI, tech, and privacy. If you’ve been listening to the show, you know that on</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 23:46 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582936.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Claude意外揪出Mac挖矿木马：12个CPU核心被占满 温度飙至112摄氏度</div>
+      <div class="tile-desc">一名使用Anthropic旗下Claude辅助开发软件的Mac用户，近日意外发现自己的电脑长期遭受加密货币挖矿恶意程序感染。令人意外的是，问题并非通过杀毒软件首先发现，而是在AI协助开发温度监测工具的过程中被主动识别出来。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 22:31 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/policy/1013113/democrats-ai-midterms" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Democrats think cracking down on AI could give them an edge</div>
+      <div class="tile-desc">Democrats could win back control of Congress this November, and if they do, they'll need to decide how to approach one of the country's newest and thorniest pol</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 20:37 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582914.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">英特尔CEO称中国芯片制造“目前并未落后太多”</div>
+      <div class="tile-desc">英特尔首席执行官陈立武近日在接受《日经亚洲》采访时谈到中国半导体产业进展。被问及中国能否在未来5至10年内赶上美国的芯片能力时，他简短回应：“现在我认为，差距并没有那么大。”他没有进一步说明所指的是哪类芯片、制造节点、良率或成本，也未给出量化指标，因此这句话不能解读为中国已在先进制程上追平美国。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 18:22 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ifanr.com/1684921?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">苹果第一个 AI 机器人，可能是个能动的 HomeView</div>
+      <div class="tile-desc">给屏幕装上脖子#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 18:09 · 爱范儿 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ifanr.com/1684880?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">我向新版 DeepSeek 许了个愿，4 块钱让特斯拉飞起来</div>
+      <div class="tile-desc">好用到原地「起飞」#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 17:21 · 爱范儿 · 重磅指数 6</div>
+    </a>
+  </section>
+
+<footer>由 ai_daily_report.py 自动生成 · 2026-10-20 11:43:20<br>
+重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+数据来源：量子位 / IT之家 / cnBeta / 爱范儿 / Google 新闻 / TechCrunch / The Verge</footer>
+</body>
+</html>

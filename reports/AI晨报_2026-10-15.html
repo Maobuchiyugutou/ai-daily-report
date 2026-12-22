@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晨报 · 2026-10-15</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f5f7; color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* —— 全局导航：苹果官网深色半透明 —— */
+  nav {
+    position: sticky; top: 0; z-index: 100; height: 44px;
+    background: rgba(22, 22, 23, .8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .inner {
+    max-width: 1024px; margin: 0 auto; height: 44px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #f5f5f7;
+  }
+  nav .logo { font-weight: 600; letter-spacing: .02em; }
+  nav .date { color: #a1a1a6; }
+
+  /* —— Hero：苹果产品页式开场 —— */
+  .hero {
+    background: #fff; text-align: center;
+    padding: 88px 24px 72px; margin-bottom: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 14px; color: #6e6e73; letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 80px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .hero .sub { margin-top: 16px; font-size: 21px; color: #6e6e73; }
+  .hero .stats {
+    margin-top: 28px; font-size: 12px; color: #86868b;
+    letter-spacing: .02em;
+  }
+
+  /* —— 模块：苹果官网全幅 tile —— */
+  .module {
+    display: block; background: #fff; text-align: center;
+    padding: 64px 24px; margin-bottom: 10px;
+    animation: rise .6s cubic-bezier(.28,.11,.32,1) both;
+  }
+  .module-dark { background: #000; color: #f5f5f7; }
+  .m-eyebrow {
+    font-size: 14px; font-weight: 600; letter-spacing: .05em;
+    color: #f56300; margin-bottom: 16px;
+  }
+  .m-eyebrow-light { color: #b64400; }
+  .m-title {
+    font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    max-width: 820px; margin: 0 auto;
+  }
+  .m-sub {
+    margin: 18px auto 0; font-size: 17px; line-height: 1.6;
+    color: #a1a1a6; max-width: 640px;
+  }
+  .m-link {
+    display: inline-block; margin-top: 24px; font-size: 19px; color: #2997ff;
+  }
+  .module-dark:hover .m-link { text-decoration: underline; }
+  .m-meta { margin-top: 20px; font-size: 12px; color: #86868b; }
+
+  /* —— 半宽模块（TOP 2/3 及新闻 tile） —— */
+  .half-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .half-grid .module { margin-bottom: 0; }
+  .hl2-title {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.25; max-width: 480px; margin: 0 auto;
+  }
+
+  /* —— 分类标题：黑 + 灰 双色 —— */
+  .cat-head { max-width: 1024px; margin: 0 auto; padding: 72px 24px 20px; }
+  .cat-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+  .cat-head .gray { color: #6e6e73; }
+
+  /* —— 新闻 tile —— */
+  .tile { padding: 56px 24px; }
+  .tile-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #6e6e73; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .eb-hot { color: #b64400; }
+  .eb-sep { color: #d2d2d7; margin: 0 6px; font-weight: 400; }
+  .tile-title {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.35; max-width: 560px; margin: 0 auto;
+  }
+  .tile-desc {
+    margin: 12px auto 0; font-size: 14px; line-height: 1.6;
+    color: #6e6e73; max-width: 520px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-link { margin-top: 18px; font-size: 15px; color: #06c; }
+  .tile-link .chev, .m-link .chev { margin-left: 2px; }
+  .tile:hover .tile-link { text-decoration: underline; }
+  .tile-meta { margin-top: 16px; font-size: 12px; color: #86868b; }
+
+  /* —— 页脚：苹果式小号灰字 —— */
+  footer {
+    max-width: 1024px; margin: 48px auto 0; padding: 24px;
+    border-top: 1px solid #d2d2d7;
+    font-size: 12px; color: #6e6e73; line-height: 1.8;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* 苹果官网真实断点 734px */
+  @media (max-width: 734px) {
+    .half-grid { grid-template-columns: 1fr; }
+    .cat-head h2 { font-size: 32px; }
+    .hero { padding: 64px 20px 56px; }
+    .module { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="logo">AI 晨报</span>
+  <span class="date">2026年10月15日 · 周四</span>
+</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">2026年10月15日 · 周四</div>
+  <h1>今日 AI。</h1>
+  <p class="sub">重磅动态，先看头条。</p>
+  <div class="stats">收录 40 条资讯 · 聚合
+    7 个来源 · 自动甄选 3 条头条</div>
+</header>
+
+  <a class="module module-dark" href="https://www.ithome.com/1/013/478.htm" target="_blank" rel="noopener">
+    <div class="m-eyebrow">今日头条 · TOP 1</div>
+    <h2 class="m-title">库克：苹果智能 Apple Intelligence 月底在华发布测试版本，但不包括 Siri AI</h2>
+    <p class="m-sub">IT之家 10 月 15 日消息，苹果董事会执行主席蒂姆 · 库克今日在上海接受澎湃新闻、界面新闻等媒体采访时确认，苹果智能（Apple Intelligence）及相关阿里千问大模型已获得批准，将于 10 月晚些时候面向中国用户发布测试版本。库克表示，首批功能包括实时翻译、书写工具、照片清除工具等，但 Siri AI</p>
+    <span class="m-link">阅读全文<span class="chev">›</span></span>
+    <div class="m-meta">10-15 16:51 · IT之家 ·
+      重磅指数 14</div>
+  </a>
+
+  <section class="half-grid">
+    <a class="module hl2" href="https://www.cnbeta.com.tw/articles/tech/1582264.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 2</div>
+      <div class="hl2-title">OpenAI因ChatGPT儿童安全担忧被8个州起诉</div>
+      <div class="tile-desc">美国八个州周三对OpenAI提起诉讼，指控这家人工智能公司的ChatGPT聊天机器人是不安全产品，伤害了儿童并欺骗了家长。爱荷华州总检察长布伦娜·伯德在一份新闻稿中表示，爱荷华州、堪萨斯州、内布拉斯加州、西弗吉尼亚州、阿肯色州、亚利桑那州、爱达荷州和蒙大拿州已分别在各自州法院起诉OpenAI。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 14:58 · cnBeta ·
+        重磅指数 14 · 2 家媒体报道</div>
+    </a>
+    <a class="module hl2" href="https://www.ithome.com/1/013/481.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 3</div>
+      <div class="hl2-title">NVIDIA Broadcast 2.3.0 发布：兼容 RTX Spark，实验性支持视频超分与帧生成</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，NVIDIA（英伟达）近日为其 AI 增强音视频创作辅助软件 NVIDIA Broadcast 发布了 2.3.0 版本更新。这一版本新增对 RTX Spark 设备的支持，为新品上市打下基础。该版本以测试版的形式引入了 RTX 视频超分辨率与帧生成两项 AI 效果的支持；可将支持的效</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:57 · IT之家 ·
+        重磅指数 13</div>
+    </a>
+  </section>
+
+  <section class="cat-head"><h2>融资与并购。<span class="gray">
+    5 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582298.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.04s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">AI耗资1.4万就能设计出RISC</div>
+      <div class="tile-desc">近日半导体专家@bubbleboi利用Meta旗下的Muse AI智能体，成功设计出一款基于RISC-V架构的加密专用SoC。更离谱的是，整个设计过程的计算成本仅为2000美元左右（快科技注：约1.42万元人民币）。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:54 · cnBeta · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582294.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.08s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">揭秘被FBI逮捕的OpenAI员工：名校出身、大厂履历，还有一重特殊身份</div>
+      <div class="tile-desc">据《财富》杂志报道，因涉嫌在OpenAI高管会议室秘密安装录音设备而被美国联邦调查局（FBI）逮捕的工程师阿卜杜勒拉赫曼·阿尔福赞（Abdulrahman Alfozan），还拥有另一重身份，即沙特风险投资机构RAED Ventures的风险合伙人。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:49 · cnBeta · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582272.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.12s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">发明已有百年的镍锌电池正因AI数据中心短时大功率供电需求成为抢手货</div>
+      <div class="tile-desc">据The Information报道，美国俄勒冈州电池初创公司ZincFive正将拥有百余年历史的镍锌电池技术用于AI数据中心，并计划开发新产品，争取替代部分超级电容器。公司预计，今年面向AI数据中心的镍锌电池销售额将达到1.05亿美元，同比增长60%。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:05 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.qbitai.com/2026/10/503303.html" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">7天几百元开一家店！用千问办公电商版，立省启动资金5万元</div>
+      <div class="tile-desc">给企业Agent打了个样</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 09:56 · 量子位 · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://www.ifanr.com/1684374?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener"
+       style="animation-delay:0.20s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">早报｜iPhone Duo完成大模型备案，有望12月上线/企业微信与WorkBuddy打通/OPPO与Manus官宣合作</div>
+      <div class="tile-desc">· 苹果公布 HomeView 维修费：保修外服务预估 279 美元 · ASML 第三季度营收 116.62 亿欧元，计划扩产应对 AI 需求 · 9 月消费电子价格普涨，存储设备同比上涨 46.7%#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 08:13 · 爱范儿 · 重磅指数 5</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>产品与发布。<span class="gray">
+    3 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ifanr.com/1684431?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">独家｜库克确认苹果国行 AI，10 月底上线测试版！</div>
+      <div class="tile-desc">终于来了！#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 17:09 · 爱范儿 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582288.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.28s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">华为：韬定律不是简单把几颗芯片叠在一起</div>
+      <div class="tile-desc">在华为官方的定义里，韬定律完全不是外界误以为的简单把几颗芯片物理叠在一起，这也是目前大众对这项核心技术最大的误读。华为半导体业务无线终端芯片产品管理部部长徐松余近日公开发布技术解读，逻辑折叠技术绝非简单的多颗芯片物理堆叠，而是在芯片设计的最初阶段就以三维视角完成整套系统设计，将不同功能的逻辑电路分布在三维空间里最适配的</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:33 · cnBeta · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NT3Q0V3pISnpxTGd6bU42NXFiaWw5Ri1hb2RGcE9jZUJuWVZTcDZqSDFkZmdCcTRYUFFLT1IwZkM4ZVVNUnM5aHJsMUg2Z2ZjY1M2aGpIeFNiZw?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.32s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">389个大模型通过第三方测评，垂域大模型标杆成果集中亮相济南</div>
+      <div class="tile-desc">389个大模型通过第三方测评，垂域大模型标杆成果集中亮相济南 经济观察网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 12:40 · Google新闻 · 重磅指数 0</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>模型与研究。<span class="gray">
+    7 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/013/488.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.36s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">美国银行聘请 1000 名外包人员，修复 Mythos 等 AI 模型发现的软件漏洞</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，据科技媒体 CNBC 昨日报道，美国银行首席执行官布莱恩 · 莫伊尼汉透露，该行已聘用大批外部承包人员，协助修复 Anthropic Mythos 等前沿 AI 模型发现的软件漏洞。莫伊尼汉表示：“当前沿模型问世时，我们很多人都希望尽快应对问题。我们二季度聘用了 1000 名外包人员，</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 17:10 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBNc0lzSFJFRkxWa21sd0pLdFNvQ0V3dDZDdDRKUjJINzBJM1VtTkdJWlFYMDJsMEJxSUlMZmJuaVFYbXBibmdoN1VkSGRzSlBZUTlkQjZNZW9rOUJSb19RWV9rTUNRR2EwbV9zV25DZVNsbHpVTXpIRlI3WVRKUQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.40s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">欧盟调查OpenAI和Anthropic模型越狱事件</div>
+      <div class="tile-desc">欧盟调查OpenAI和Anthropic模型越狱事件 新浪网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:13 · Google新闻 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qdzh3SWFsTGdrd2lZTHRXQ0lNX0c5QndPTXVCZmYyejZnZ0U1Z2JFUXFnTkxrMVY1bEplaGltakktZTlSdmN0SmF1VXRvbHY2bHRiLUNhc3hwNTFQNG1mSmt3?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.44s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">上海人工智能实验室：许地生团队依托书生大模型S2破解三维吉斯猜想</div>
+      <div class="tile-desc">上海人工智能实验室：许地生团队依托书生大模型S2破解三维吉斯猜想 观点网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:17 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/science/1582280.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.48s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">中国科学家首次用国产大模型破解三维Ghys猜想 人机协同证明并获形式化验证</div>
+      <div class="tile-desc">10月15日，上海人工智能实验室发文称，困扰数学界30余年的世界级难题——三维Ghys猜想近日迎来了破解。上海人工智能实验室（上海AI实验室）访问学者、大湾区大学教授许地生团队依托书生科学多模态大模型S2（书生-S2），基于“通专融合”技术路径，通过人机协同完成了三维Ghys猜想证明。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:09 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5sVFBQakNuZVNQYjVSc3pIUmhrNlFoYU9fYXVWbFpYMzNHZnZ0MmdWX0tpV1BGS203OGxIb2Zwby1jQzZDN1RROVRTMzl4b1Jvbk5tQS0zOUJWWFFyX0s3MFV3?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">人工智能赋能保险资产管理行业的应用研究</div>
+      <div class="tile-desc">人工智能赋能保险资产管理行业的应用研究 财新</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 13:56 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9QQWpPcmhQV01ZUzVWbXhVYkNwdGtMLXgyazdxclI2S2dNdlhMc3M0TEJETlZndnc0NlFhNUZoWnkxcmlDREFSUFpOV0VQcGxrcy13dWVsTEtYRDlHam5NVTR4cnlpbTczWGc?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">人民日报｜人工智能如何赋能基础研究</div>
+      <div class="tile-desc">人民日报｜人工智能如何赋能基础研究 人民网－江苏频道</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 10:43 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5WNko2cmdzQXFza0NXUFBSb3lKLUR1VzdELVdGcmRLS09FcHY3QmZmQVFCM09nczZFNnNma2FwVEVrem1IUDZVbVZzSVRweFNKbDFFSGE3Zjg4bTR4d0ZOWWhmNWJNZl9TREt0SkE5d3ZPODg?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">齐鲁七星“智”启未来 “齐鲁制造会客厅” 人工智能垂直领域大模型专场开幕</div>
+      <div class="tile-desc">齐鲁七星“智”启未来 “齐鲁制造会客厅” 人工智能垂直领域大模型专场开幕 山东省工业和信息化厅</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 10:39 · Google新闻 · 重磅指数 0</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>政策与监管。<span class="gray">
+    3 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582266.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>政策与监管</div>
+      <div class="tile-title">黄仁勋与奥特曼唱反调：不应容忍AI引发的任何网络安全事件</div>
+      <div class="tile-desc">英伟达首席执行官黄仁勋表示，人工智能行业不应容忍由该技术引发的任何网络安全事件。这一观点与OpenAI首席执行官萨姆·奥特曼的看法相左，后者最近曾声称，一些黑客攻击和诈骗行为或许是人类社会获取人工智能所带来的益处时，不得不付出的代价。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 14:59 · cnBeta · 重磅指数 13</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582262.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>政策与监管</div>
+      <div class="tile-title">黄仁勋回应教皇对AI安全的批评：没有人像我们做得这么多</div>
+      <div class="tile-desc">英伟达CEO黄仁勋最近回应了教皇利奥十四世对人工智能安全和监管的批评，称后者提出的问题是必要且重要的，同时强调英伟达正努力让AI成为一种对社会安全、积极的技术。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 14:58 · cnBeta · 重磅指数 9</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9VLUlUQlNIcFJxZ0lIQlJFTy1LYnNfZDJlaXVBeDBBOC1lRFMxYkRYOHZNRHRkaHhEaWhmUGtVWjZaRWFtdUdXUXZzZ01CbXJWYzZYcG9sdHVhUlBNWjFpNllhQVFHa0RCLV9UUl9sNUhEZUtlckF2MndmMDg?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">【世界说】中国人工智能治理“系统打法”引外媒关注：政策、标准、执行协调推进</div>
+      <div class="tile-desc">【世界说】中国人工智能治理“系统打法”引外媒关注：政策、标准、执行协调推进 中国日报网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 14:00 · Google新闻 · 重磅指数 1</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>行业动态。<span class="gray">
+    19 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/013/523.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">美的加入英伟达 MGX 生态链，探索“液冷”相关合作</div>
+      <div class="tile-desc">10 月 15 日下午消息，在美国圣何塞召开的 2026 OCP 全球峰会上，英伟达向外界公开了面向下一代 Vera Rubin 平台的 NVIDIA MGX AI Factory 生态及合作伙伴名单，美的出现在该名单上。英伟达 MGX 并非普通的行业合作联盟，而是围绕 Blackwell、Vera Rubin 及后续</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 17:25 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNSk05VlJaSldfQ2k3YlQ3NWgyXzdIeXlkdUN6cW4zLS05T0J2ZExubUc3OVhYNk5rRFJVbjFTdE1uTVlKV0RwZDZTLVEwTzN6ZzJGZnJjQ3ptX01ZeG5GMkpzelRYZWpFUUppYWtreV9McVp4MlJRWmJRMEFnaS1RRExock9jcmMybkNsalhxWm96LWtZ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">时隔3个月，无锡市委书记两次带队调研深圳人工智能产业</div>
+      <div class="tile-desc">时隔3个月，无锡市委书记两次带队调研深圳人工智能产业 21财经</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 17:23 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/480.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">商务部部长王文涛会见美国苹果公司执行董事长蒂姆 · 库克，就人工智能发展等进行交流</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，据商务部官网消息，10 月 15 日，商务部部长王文涛会见苹果公司执行董事长蒂姆 · 库克。双方就中美经贸关系、人工智能发展、苹果公司在华业务等议题进行交流。王文涛表示，在两国元首构建“基于尊重、公平、对等的中美建设性战略稳定关系”的共识引领下，中美经贸磋商取得积极成果。中方倡导人工智</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:56 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/479.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Anthropic 在新加坡设立办事处，与新加坡政府达成合作</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，美国人工智能公司 Anthropic 昨日宣布在新加坡设立办事处，并与新加坡数字发展及新闻部签署谅解备忘录。IT之家从官方新闻稿获悉，新加坡是 Anthropic 全球最活跃市场之一，新加坡数百万人及许多企业、政府已经在使用 Claude。本次合作方包括新加坡政府科技局、Grab 和星</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:55 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/475.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">OpenCode 宣布 DeepSeek V4.1 Flash 免费提供，但仅支持 200K 上下文</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，OpenCode 刚刚宣布，DeepSeek V4.1 Flash 现已免费提供，免费版实测支持 200K 上下文窗口，相比 1M 上下文版本有所降低。此次免费开放是在此前“Operation Cheepseek”计划基础上的进一步动作。今年 9 月，OpenCode 曾将 DeepS</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 16:47 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfTVFoMkVWS0NEQ09aeHJkcHZUT1FVUDluRWhTUVFPVjltdEZhd1ByZkVmZVk3enE5SlBDa1RvRm1fbWVVVmYwUkdxQll6MmtxR2lkT2RsUF8wUQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">口腔人工智能技术发展论坛暨同济口腔“十大人工智能场景”落地启动仪式举行</div>
+      <div class="tile-desc">口腔人工智能技术发展论坛暨同济口腔“十大人工智能场景”落地启动仪式举行 同济大学新闻网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:34 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/438.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">荣耀 WIN 2 手机价格公布：12GB+512GB 国补到手 5499 元，骁龙 8EE6 芯片、2K 185Hz 屏幕</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，荣耀全球首席营销官关海涛今日率先公布了荣耀 WIN 2 手机的价格，他称其为“年度 T0 电竞夯机”，不止产品 T0 级，价格也要 T0 级。从关海涛分享的海报可以看到，荣耀 WIN 2 手机搭载骁龙 8EE6 旗舰芯（第六代骁龙 8 超级至尊版旗舰芯片）、拥有双风扇主动散热、配备 2</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:24 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/432.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">与 Android / iOS 端功能一致：腾讯个人 AI 管家 Marvis（马维斯）正式登陆华为鸿蒙应用市场</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，腾讯公司公关总监张军今日宣布，腾讯个人 AI 管家 Marvis（马维斯）正式登陆华为鸿蒙应用市场。据介绍，Marvis 鸿蒙版与 Android、iOS 移动端功能保持一致，支持自然语言操控电脑、跨端远控电脑、定时任务、文件智能处理等核心能力。同时，鸿蒙版 Marvis 还新增了微信</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:13 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582276.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">OpenAI窃听案主角阿尔福赞：想回沙特带技术，却被捕在硅谷</div>
+      <div class="tile-desc">10月15日，OpenAI窃听案备受关注。《商业内幕》周三发文称，被逮捕的OpenAI员工阿卜杜勒拉赫曼·阿尔福赞(Abdulrahman Alfozan)是一位麻省理工高材生，曾说要把硅谷技术带回沙特。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:07 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582268.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">马斯克自称过去一年经历过六次“AI精神错乱”</div>
+      <div class="tile-desc">美国科技亿万富翁埃隆·马斯克最近透露，人工智能让他陷入了某种焦躁不安的状态。上周六，在“X Takeover”活动的一次访谈中，这位特斯拉和SpaceX首席执行官谈及了人工智能的奇妙之处。随后，他流露出一种不同寻常的深思神态。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 15:01 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/417.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">努比亚 NaviX Ultra 手机「内测实验室」计划限量开放 300 内测名额，可抢先体验在研 AI 能力</div>
+      <div class="tile-desc">IT之家 10 月 15 日消息，在昨晚的努比亚 NaviX Ultra 首场进化直播中，努比亚手机官方宣布，将开启「内测实验室」计划。▲ IT之家实拍：努比亚 NaviX Ultra 手机据介绍，努比亚 NaviX Ultra 手机用户参与「内测实验室」计划，可更早体验实验室内测功能（含在研 AI 能力等），并帮助官</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 14:54 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/14/figma-announces-new-features-to-define-how-agents-work-on-its-platform/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Figma announces new features to define how agents work on its platform</div>
+      <div class="tile-desc">Figma is also releasing its code layers feature in open beta.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 12:30 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uZzEySXBCMV9KNEdXT1pVSTUtTnBJRUhPRXNWTkFmTXB2RlQzMkxkbDZHb2JSelVJOUNRcnlrbjhCN2h6RnRVX2w2ZlhwN0tFb0FBTTJIY2JOZnpDMVMwYk5QajZzVE8x?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">“人工智能污染”来袭，如何应对</div>
+      <div class="tile-desc">“人工智能污染”来袭，如何应对 中国新闻网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 11:14 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/14/ricursive-intelligence-is-betting-on-ai-designed-chips-to-help-solve-the-compute-crisis/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Ricursive Intelligence is betting on AI-designed chips to help solve the compute crisis</div>
+      <div class="tile-desc">The founders detailed how their startup is developing AI that can design chips, learn from each iteration, and improve subsequent designs, all with the goal of </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 09:01 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1011311/the-ai-race-is-back-on" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">The AI race is back on</div>
+      <div class="tile-desc">Last week, Anthropic and OpenAI looked like they had the AI race to themselves, pulling ahead with increasingly powerful models that left their rivals in the du</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 08:16 · The Verge · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/14/gudea-leverages-ai-to-help-organizations-prevent-social-media-crises-before-they-erupt/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Gudea leverages AI to help organizations prevent social media crises before they erupt</div>
+      <div class="tile-desc">Every day, conversations unfold across social media and websites around the world. A seemingly insignificant post—whether it involves AI-generated misinformatio</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 08:00 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/news/1011654/mckinsey-ai-client-interview" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">McKinsey is making job applicants spar with a fake AI client</div>
+      <div class="tile-desc">Consulting firm McKinsey & Company is going to ask some entry-level candidates to have a 10-minute conversation with an AI simulation of a client as part of the</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 06:53 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/14/flock-ceo-says-its-microphones-detect-just-gunshots-its-website-says-different/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Flock CEO says its microphones detect ‘just gunshots’</div>
+      <div class="tile-desc">Langley’s comments come amid mounting scrutiny of Flock from privacy advocates, including the ACLU, and members of the public who are concerned about the misuse</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 05:30 · TechCrunch · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1011500/openai-state-lawsuits-chatgpt-safety" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>行业动态</div>
+      <div class="tile-title">Eight states sue OpenAI, saying ChatGPT isn’t safe for kids</div>
+      <div class="tile-desc">OpenAI is facing a new wave of lawsuits from eight US states that accuse the company of harming children and misleading customers about the safety of ChatGPT, a</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-15 05:17 · The Verge · 重磅指数 9</div>
+    </a>
+  </section>
+
+<footer>由 ai_daily_report.py 自动生成 · 2026-10-15 17:31:06<br>
+重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+数据来源：量子位 / IT之家 / cnBeta / 爱范儿 / Google 新闻 / TechCrunch / The Verge</footer>
+</body>
+</html>

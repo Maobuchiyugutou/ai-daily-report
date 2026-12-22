@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf0f5">
+<title>AI 晨报 · 2026-12-07</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --blue: #06c;
+    --glass-border: rgba(255,255,255,.76);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh; overflow-x: hidden;
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #edf0f5; color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+  a:focus-visible { outline: 3px solid rgba(0,113,227,.35); outline-offset: 4px; }
+
+  /* 环境光：让透明玻璃有真实的背景层次 */
+  .ambient {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background: linear-gradient(180deg, #f7f8fb 0%, #edf0f5 55%, #e9edf3 100%);
+  }
+  .orb {
+    position: absolute; display: block; border-radius: 50%;
+    filter: blur(90px); opacity: .5; will-change: transform;
+  }
+  .orb-one {
+    width: 520px; height: 520px; left: -150px; top: -130px;
+    background: rgba(151,195,255,.72);
+    animation: drift-one 22s ease-in-out infinite alternate;
+  }
+  .orb-two {
+    width: 460px; height: 460px; right: -100px; top: 12%;
+    background: rgba(211,186,255,.58);
+    animation: drift-two 26s ease-in-out infinite alternate;
+  }
+  .orb-three {
+    width: 560px; height: 560px; left: 34%; top: 64%;
+    background: rgba(157,226,215,.42);
+    animation: drift-one 30s ease-in-out infinite alternate-reverse;
+  }
+
+  /* 悬浮式液态玻璃导航 */
+  .nav-shell {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    width: min(1120px, calc(100% - 32px)); z-index: 100;
+  }
+  .nav-glass {
+    height: 54px; padding: 0 16px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(250,250,252,.42));
+    border: 1px solid rgba(255,255,255,.78);
+    box-shadow: 0 10px 34px rgba(31,41,55,.09), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    transition: background .35s, border-color .35s, box-shadow .35s, color .35s;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; }
+  .brand-mark {
+    width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center;
+    background: #1d1d1f; color: #fff; font-size: 10px; letter-spacing: -.02em;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+    transition: background .35s, color .35s;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    padding: 7px 13px; border-radius: 10px; font-size: 12px; color: #515154;
+    transition: background .25s, color .25s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,.62); color: #1d1d1f; }
+  .nav-date { font-size: 11px; color: #5e5e62; font-variant-numeric: tabular-nums; transition: color .35s; }
+  /* Dock 经过深色内容时自动反转，保证日期与星期始终清晰 */
+  .nav-glass.on-dark {
+    color: #f5f5f7;
+    background: linear-gradient(135deg, rgba(22,24,29,.86), rgba(34,37,44,.72));
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 10px 34px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .nav-glass.on-dark .brand-mark { background: #f5f5f7; color: #1d1d1f; }
+  .nav-glass.on-dark .nav-date { color: #d2d2d7; }
+  .nav-glass.on-dark .nav-links a { color: #d2d2d7; }
+  .nav-glass.on-dark .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .hero {
+    min-height: 520px; padding: 140px 0 64px;
+    display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr);
+    gap: 48px; align-items: center;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 650; letter-spacing: .17em; color: #6e6e73;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #30d158;
+    box-shadow: 0 0 0 4px rgba(48,209,88,.1);
+  }
+  .hero h1 {
+    margin-top: 22px; font-size: clamp(64px, 9vw, 112px); font-weight: 700;
+    letter-spacing: -.065em; line-height: .94;
+  }
+  .hero-period { color: #0071e3; }
+  .hero-copy > p {
+    margin-top: 28px; font-size: clamp(22px, 2.5vw, 30px);
+    line-height: 1.35; letter-spacing: -.025em; color: var(--muted);
+  }
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,.64), rgba(255,255,255,.32));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 50px rgba(31,41,55,.08), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+  }
+  .brief-panel { position: relative; border-radius: 30px; padding: 30px; overflow: hidden; }
+  .brief-panel::before {
+    content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 1px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+  }
+  .brief-label { font-size: 10px; font-weight: 650; letter-spacing: .16em; color: #86868b; }
+  .brief-date { margin-top: 12px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .brief-stats {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+    margin-top: 26px; padding: 22px 0;
+    border-top: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .stat strong {
+    display: block; font-size: 30px; font-weight: 650; letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { display: block; margin-top: 4px; font-size: 11px; color: #86868b; }
+  .brief-foot {
+    display: flex; align-items: center; gap: 8px; margin-top: 18px;
+    font-size: 11px; color: #6e6e73;
+  }
+
+  /* 统一的编辑式标题节奏 */
+  .section-heading {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; margin-bottom: 24px;
+  }
+  .section-kicker {
+    margin-bottom: 8px; font-size: 10px; font-weight: 650;
+    letter-spacing: .17em; color: #86868b;
+  }
+  .section-heading h2 {
+    font-size: clamp(32px, 4vw, 46px); font-weight: 700;
+    letter-spacing: -.04em; line-height: 1.08;
+  }
+  .section-heading > p { padding-bottom: 6px; font-size: 12px; color: #86868b; }
+  .headlines-section { padding: 24px 0 72px; scroll-margin-top: 90px; }
+  .spotlight {
+    display: grid; grid-template-columns: minmax(0,1.35fr) minmax(320px,.65fr); gap: 18px;
+  }
+  .spotlight.single { grid-template-columns: 1fr; }
+  .spotlight.single .side-stories { display: none; }
+
+  /* 头条：深色玻璃主舞台 + 双透明侧卡 */
+  .lead-story, .side-story {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    animation: rise .7s cubic-bezier(.22,.68,0,1) both;
+    transition: transform .35s cubic-bezier(.22,.68,0,1), box-shadow .35s;
+  }
+  .lead-story {
+    min-height: 500px; padding: 38px; border-radius: 34px; color: #f5f5f7;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(75,112,180,.48), transparent 42%),
+      linear-gradient(145deg, #090b10 0%, #1b202b 65%, #10141c 100%);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 28px 70px rgba(15,23,42,.2), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .lead-story::before {
+    content: ""; position: absolute; width: 360px; height: 360px;
+    right: -120px; bottom: -160px; border-radius: 50%;
+    background: rgba(85,160,255,.24); filter: blur(50px);
+  }
+  .lead-story::after, .side-story::after, .news-card::after {
+    content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
+    pointer-events: none;
+  }
+  .story-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .story-rank { font-size: 11px; font-weight: 650; letter-spacing: .16em; color: #ffd60a; }
+  .story-score { font-size: 11px; color: #86868b; font-variant-numeric: tabular-nums; }
+  .story-title { position: relative; font-weight: 650; }
+  .lead-story .story-title {
+    max-width: 680px; margin-top: 70px; font-size: clamp(32px, 4.2vw, 50px);
+    line-height: 1.16; letter-spacing: -.035em;
+  }
+  .story-desc {
+    position: relative; margin-top: 18px; font-size: 15px; line-height: 1.7; color: #a1a1a6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .story-footer {
+    position: relative; margin-top: auto; padding-top: 36px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-size: 11px; line-height: 1.5; color: #86868b;
+  }
+  .round-arrow {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 20px; color: #fff;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.14);
+    transition: transform .3s, background .3s, color .3s;
+  }
+  .lead-story:hover { transform: translateY(-4px); box-shadow: 0 34px 80px rgba(15,23,42,.28); }
+  .lead-story:hover .round-arrow { transform: translate(2px,-2px); background: #fff; color: #1d1d1f; }
+  .side-stories { display: grid; grid-template-rows: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .side-story {
+    padding: 28px; border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.4));
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 14px 38px rgba(31,41,55,.07), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+  }
+  .side-story .story-rank { color: #b64400; }
+  .side-story .story-title {
+    margin-top: 28px; font-size: 22px; line-height: 1.35; letter-spacing: -.02em;
+  }
+  .side-story .story-desc {
+    margin-top: 12px; font-size: 13px; color: var(--muted); -webkit-line-clamp: 2;
+  }
+  .side-story .story-footer { padding-top: 20px; }
+  .side-story .round-arrow {
+    width: 34px; height: 34px; font-size: 16px; color: #1d1d1f;
+    background: rgba(255,255,255,.55); border-color: rgba(0,0,0,.05);
+  }
+  .side-story:hover { transform: translateY(-4px); box-shadow: 0 22px 48px rgba(31,41,55,.12); }
+
+  /* 具身智能：独立的深色液态玻璃专题 */
+  .embodied-section {
+    position: relative; isolation: isolate; overflow: hidden;
+    scroll-margin-top: 90px; margin-bottom: 76px; padding: 40px; border-radius: 36px;
+    background: linear-gradient(145deg, rgba(9,14,20,.97), rgba(20,32,40,.95));
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 30px 80px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .embodied-aura {
+    position: absolute; z-index: -1; width: 720px; height: 720px; right: -260px; top: -360px;
+    border-radius: 50%; filter: blur(70px); opacity: .34;
+    background: radial-gradient(circle, #4cb6ae 0%, #32668a 42%, transparent 70%);
+  }
+  .embodied-heading { position: relative; }
+  .embodied-heading h2 { color: #f5f5f7; }
+  .embodied-heading .section-kicker, .embodied-heading > p { color: #8b9aa8; }
+  .embodied-sub { margin-top: 10px; font-size: 15px; color: #a7b1bb; }
+  .embodied-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+
+  /* 三列新闻流：轻量透明、清晰扫描 */
+  .news-section { margin-bottom: 72px; scroll-margin-top: 90px; }
+  .news-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+  .news-card {
+    position: relative; display: flex; flex-direction: column; min-height: 285px;
+    padding: 25px 26px 22px; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,.64), rgba(255,255,255,.34));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 36px rgba(31,41,55,.06), inset 0 1px 0 rgba(255,255,255,.88);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    animation: rise .65s cubic-bezier(.22,.68,0,1) both;
+    transition: transform .3s cubic-bezier(.22,.68,0,1), box-shadow .3s, border-color .3s;
+  }
+  .news-card.no-desc { min-height: 220px; }
+  .news-card:hover {
+    transform: translateY(-4px); border-color: #fff;
+    box-shadow: 0 20px 46px rgba(31,41,55,.12), inset 0 1px 0 #fff;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; min-height: 20px; }
+  .card-index {
+    font-size: 11px; letter-spacing: .12em; color: #a1a1a6; font-variant-numeric: tabular-nums;
+  }
+  .hot-label {
+    padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 650; color: #b64400;
+    background: rgba(255,236,210,.6); border: 1px solid rgba(182,68,0,.1);
+  }
+  .news-title { margin-top: 22px; font-size: 19px; font-weight: 650; line-height: 1.42; letter-spacing: -.015em; }
+  .news-desc {
+    margin-top: 10px; font-size: 13px; line-height: 1.65; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-link { margin-top: auto; padding-top: 18px; font-size: 14px; color: var(--blue); }
+  .card-link span { display: inline-block; margin-left: 4px; transition: transform .25s; }
+  .news-card:hover .card-link span { transform: translateX(3px); }
+  .card-bottom {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.055);
+    font-size: 10px; line-height: 1.4; color: #86868b;
+  }
+  .score { flex: 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .embodied-card {
+    background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.055));
+    border-color: rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .embodied-card:hover {
+    background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.075));
+    border-color: rgba(255,255,255,.22); box-shadow: 0 16px 36px rgba(0,0,0,.2);
+  }
+  .embodied-card .news-title { color: #f5f5f7; }
+  .embodied-card .news-desc { color: #a7b1bb; }
+  .embodied-card .card-index { color: #788693; }
+  .embodied-card .hot-label {
+    color: #ffd60a; background: rgba(255,214,10,.08); border-color: rgba(255,214,10,.16);
+  }
+  .embodied-card .card-link { color: #71c7ff; }
+  .embodied-card .card-bottom { color: #7f8b96; border-top-color: rgba(255,255,255,.08); }
+
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 28px 28px 48px;
+    border-top: 1px solid rgba(0,0,0,.08); color: #86868b; font-size: 11px; line-height: 1.8;
+  }
+  .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drift-one {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(90px,60px,0) scale(1.12); }
+  }
+  @keyframes drift-two {
+    from { transform: translate3d(0,0,0) scale(1.05); }
+    to { transform: translate3d(-80px,100px,0) scale(.92); }
+  }
+
+  @media (max-width: 1024px) {
+    .news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero { gap: 28px; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 130px; }
+    .spotlight { grid-template-columns: 1fr; }
+    .lead-story { min-height: 430px; }
+    .side-stories { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; }
+  }
+  @media (max-width: 734px) {
+    .page { padding: 0 16px; }
+    .nav-shell { top: 10px; width: calc(100% - 20px); }
+    .nav-glass { height: 50px; padding: 0 13px; }
+    .nav-links { display: none; }
+    .hero { padding: 112px 0 48px; gap: 36px; }
+    .hero h1 { font-size: 64px; }
+    .hero-copy > p { font-size: 22px; }
+    .brief-panel { padding: 24px; border-radius: 26px; }
+    .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-heading > p { padding-bottom: 0; }
+    .headlines-section { padding-bottom: 52px; }
+    .lead-story { min-height: 440px; padding: 28px; border-radius: 28px; }
+    .lead-story .story-title { margin-top: 54px; font-size: 32px; }
+    .side-stories { grid-template-columns: 1fr; }
+    .embodied-section { padding: 26px 18px; border-radius: 28px; margin-bottom: 56px; }
+    .embodied-grid, .news-grid { grid-template-columns: 1fr; }
+    .news-section { margin-bottom: 56px; }
+    .news-card { min-height: 260px; }
+    footer { padding: 24px 20px 40px; }
+    .footer-row { flex-direction: column; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important; transition: none !important; scroll-behavior: auto !important;
+    }
+  }
+  @supports not (backdrop-filter: blur(20px)) {
+    .nav-glass, .brief-panel, .side-story, .news-card { background: rgba(255,255,255,.94); }
+    .embodied-card { background: #1c2830; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="ambient" aria-hidden="true">
+  <i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i>
+</div>
+<nav class="nav-shell" aria-label="页面导航">
+  <div class="nav-glass">
+    <a class="brand" href="#top"><span class="brand-mark">AI</span><span>晨报</span></a>
+    <div class="nav-links">
+      <a href="#headlines">头条</a><a href="#embodied">具身智能</a><a href="#news">全部动态</a>
+    </div>
+    <span class="nav-date">12.07 · 周一</span>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="status-dot"></span>AI DAILY BRIEF</div>
+      <h1>今日 AI<span class="hero-period">。</span></h1>
+      <p>从模型到机器人，<br>重要的事，先看这里。</p>
+    </div>
+    <aside class="brief-panel glass">
+      <div class="brief-label">TODAY AT A GLANCE</div>
+      <div class="brief-date">2026年12月07日 · 周一</div>
+      <div class="brief-stats">
+        <div class="stat"><strong>24</strong><span>精选资讯</span></div>
+        <div class="stat"><strong>3</strong><span>重磅头条</span></div>
+        <div class="stat"><strong>9</strong><span>新闻来源</span></div>
+      </div>
+      <div class="brief-foot"><span class="status-dot"></span>每日自动聚合与甄选</div>
+    </aside>
+  </header>
+  
+    <section class="headlines-section" id="headlines">
+      <div class="section-heading">
+        <div><div class="section-kicker">EDITOR'S PICK</div><h2>今日头条。</h2></div>
+        <p>从 24 条资讯中自动甄选</p>
+      </div>
+      <div class="spotlight">
+        
+        <a class="lead-story" href="https://www.ithome.com/1/037/806.htm" target="_blank" rel="noopener"
+           style="animation-delay:0.08s">
+          <div class="story-top">
+            <span class="story-rank">TOP 01</span>
+            <span class="story-score">重磅指数 11</span>
+          </div>
+          <h3 class="story-title">IT早报 1207：台积电或在美生产全球首颗 1.4nm 芯片；红果撤下重生穿越等入口；美股正式启动 23 小时交易模式；马航 MH370 航班搜寻 12 月 6 日重启...</h3>
+          <p class="story-desc">“IT早报”时间，大家好，现在是 2026 年 12 月 7 日星期一，今天的重要科技资讯有：1. 特朗普：台积电将在美国生产全球首颗 1.4 纳米芯片台积电 CEO 魏哲家在亚利桑那园区活动上宣布加码 1000 亿美元对美投资，总额升至 2650 亿美元。</p>
+          <div class="story-footer">
+            <span>IT之家 · 12-07 07:27</span>
+            <span class="round-arrow">↗</span>
+          </div>
+        </a>
+        <div class="side-stories">
+        <a class="side-story" href="https://www.ithome.com/1/037/804.htm" target="_blank" rel="noopener"
+           style="animation-delay:0.16s">
+          <div class="story-top">
+            <span class="story-rank">TOP 02</span>
+            <span class="story-score">重磅指数 11</span>
+          </div>
+          <h3 class="story-title">华为计算：中电信发布基于昇腾超节点训练千亿参数 MoE 大模型 Xing4.1</h3>
+          <p class="story-desc">中国电信 12 月 4 日正式发布星辰大模型系列新成员 Xing4.1-Preview，此前该模型已在各大平台开源。 华为计算官方宣布，千亿参数 MoE 大模型 Xing4.1-Preview 基于昇腾超节点训练，实现能力与效率双突破。</p>
+          <div class="story-footer">
+            <span>IT之家 · 12-07 07:17</span>
+            <span class="round-arrow">↗</span>
+          </div>
+        </a>
+        <a class="side-story" href="https://www.ithome.com/1/037/798.htm" target="_blank" rel="noopener"
+           style="animation-delay:0.24s">
+          <div class="story-top">
+            <span class="story-rank">TOP 03</span>
+            <span class="story-score">重磅指数 11</span>
+          </div>
+          <h3 class="story-title">消息称美国国家安全局拟对 AI 密码学研究实施大范围限制，谷歌、OpenAI 及 Anthropic 已暂停相关研究</h3>
+          <p class="story-desc">据路透社当地时间 12 月 6 日报道，两名知情人士透露，由于越来越担心人工智能能够找出支撑数字经济的加密算法漏洞，美国国家安全局（NSA）正考虑对 AI 企业开展的密码学研究推出大范围限制措施。</p>
+          <div class="story-footer">
+            <span>IT之家 · 12-07 06:56</span>
+            <span class="round-arrow">↗</span>
+          </div>
+        </a></div>
+      </div>
+    </section>
+  
+    <section class="embodied-section" id="embodied">
+      <div class="embodied-aura" aria-hidden="true"></div>
+      <div class="section-heading embodied-heading">
+        <div><div class="section-kicker">EMBODIED INTELLIGENCE</div>
+          <h2>具身智能。</h2><p class="embodied-sub">让 AI 走进物理世界。</p></div>
+        <p>5 条专题更新</p>
+      </div>
+      <div class="embodied-grid">
+      <a class="news-card no-desc embodied-card" href="https://news.google.com/rss/articles/CBMi-wJBVV95cUxQTVl6bXBEMGhvb2F1T3BqaVFGci0yOGFqZEVvbEVLNnJCQXI4ZkxlLVlPRGFTN2I3SDNXZ1NTSmhMSDRZeHkwNU42aGhOd21Sak85MFZ1UDc5WHdJLVlhMkx2bWk0WlNyT2kzNW5zVzYtc2V4c0JlQjE4aE1iWWhLdEpXam1NeV9LVlZMQ1Bqa25GZWNxY0dhYTNPckFzSTRGN3lmaWk4Qnp3V2gwNzZlQ1dGcXo1OHBEdmRBbWlJbjUzNHpMOGp1VUk3NktkRmhfX0ZFSlltTFhlZFlFTldRWE1TYnhuQXZ0LUNpcWFOMk1QZU5tbkx3TllfWkhfTlB4WmVGb0syLXA3R0pwWTBQWnRpSEdodUlrdnp0ODZqMnBPY3VzV3dTV2wyTDhlWFNQYi0teDZ5eG04clpodzQxWlZMRnpYTmp2TUVkdDVNR0FKLXRhcG9Bd1JJdEF2QmF5NDlVclctVFdrMnkwa0R4SDVFMGlmZzhzNDRz?oc=5" target="_blank" rel="noopener"
+         style="animation-delay:0.035s">
+        <div class="card-top"><span class="card-index">01</span></div>
+        <h3 class="news-title">FF Robotics (FFR) Announces 429 Robots Sold in November, Setting Another Monthly Record, and Delivers First FF Master Mini and FX Aegis Classic Edu Robots and Educational Materials to a Top California</h3>
+        
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>具身智能·英文 · 12-07 08:32</span>
+          <span class="score">指数 0</span>
+        </div>
+      </a>
+      <a class="news-card embodied-card" href="https://www.ithome.com/1/037/777.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.070s">
+        <div class="card-top"><span class="card-index">02</span></div>
+        <h3 class="news-title">小鹏：预计 2027 年 1 月高阶通用人形机器人进入硬件量产阶段</h3>
+        <p class="news-desc">12 月 5 日，小鹏 12 周年司庆家年华在广州小鹏科技园举办，小鹏集团董事长兼 CEO 何小鹏与员工及员工家属共庆小鹏成立十二周年。 据官方介绍，继广州车展集体「上岗」后，小鹏高阶通用人形机器人 IRON 在司庆现场承担迎宾、讲解与交流等任务，并以「小鹏员工」的身份登台分享成长经历。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>IT之家 · 12-06 21:57</span>
+          <span class="score">指数 5</span>
+        </div>
+      </a>
+      <a class="news-card no-desc embodied-card" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TZk03TTVSTVYzQUNXQzVld1RCd1ZHbDR0LUFRdkRtQW9jRS1LenZkRndBRy0yUC1WZzhWdFJLc1YzLVRfdUY3TEd0MWFxUjJaVFJ2bk1LUUxPUlEzR0ZfeEhR?oc=5" target="_blank" rel="noopener"
+         style="animation-delay:0.105s">
+        <div class="card-top"><span class="card-index">03</span></div>
+        <h3 class="news-title">宏润建设控股企业星际动力发布首款接待人形机器人“星劢机器人Model_A”</h3>
+        
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>具身智能·中文 · 12-06 17:23</span>
+          <span class="score">指数 2</span>
+        </div>
+      </a>
+      <a class="news-card no-desc embodied-card" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9CQzhOTHdXdjZmQWQtYnBLZElKZTJqUTdIX3BGa1hYVzlSbm9FZlRWRXNpS3dBbnUwS3l5a3U1UDVEVXc3b28zc25KVnpEZkdJR3ZhMU5xTGRrMDBsTF9BZ0JjRUo5S1dLRW41aQ?oc=5" target="_blank" rel="noopener"
+         style="animation-delay:0.140s">
+        <div class="card-top"><span class="card-index">04</span></div>
+        <h3 class="news-title">订单培养 智联产教｜华珠签约湾区人形机器人头部企业</h3>
+        
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>具身智能·中文 · 12-06 16:27</span>
+          <span class="score">指数 2</span>
+        </div>
+      </a>
+      <a class="news-card embodied-card" href="https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation" target="_blank" rel="noopener"
+         style="animation-delay:0.175s">
+        <div class="card-top"><span class="card-index">05</span></div>
+        <h3 class="news-title">How to train your robot, with Odyssey CEO Oliver Cameron</h3>
+        <p class="news-desc">We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI…</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>The Verge · 12-05 22:09</span>
+          <span class="score">指数 2</span>
+        </div>
+      </a></div>
+    </section>
+  <div id="news"></div>
+  
+    <section class="news-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">CAPITAL & M&A</div><h2>融资与并购。</h2></div>
+        <p>2 条更新</p>
+      </div>
+      <div class="news-grid">
+      <a class="news-card " href="https://www.ithome.com/1/037/763.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.035s">
+        <div class="card-top"><span class="card-index">01</span></div>
+        <h3 class="news-title">搜狐张朝阳：AI 大模型投资回报仍待验证，真人账号仍是核心</h3>
+        <p class="news-desc">2026 搜狐视频关注流国风盛典于 12 月 6 日在北京举办。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>IT之家 · 12-06 19:58</span>
+          <span class="score">指数 2</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589566.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.070s">
+        <div class="card-top"><span class="card-index">02</span><span class="hot-label">重磅</span></div>
+        <h3 class="news-title">OpenAI、Anthropic又共同发声 互联网即将暴露一大批风险？</h3>
+        <p class="news-desc">过去两天，没有比加密货币领域更恐慌的了。 12月5日，美东时间上午8时许，比特币一度跌破4.1万美元，创下2024年1月以来的新低。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-06 16:13</span>
+          <span class="score">指数 8</span>
+        </div>
+      </a></div>
+    </section>
+    <section class="news-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">PRODUCTS & RELEASES</div><h2>产品与发布。</h2></div>
+        <p>3 条更新</p>
+      </div>
+      <div class="news-grid">
+      <a class="news-card " href="https://www.ithome.com/1/037/793.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.105s">
+        <div class="card-top"><span class="card-index">03</span></div>
+        <h3 class="news-title">古尔曼：苹果公司正内部讨论为人工智能助手打造应用商店</h3>
+        <p class="news-desc">彭博社记者马克 · 古尔曼今日发布新一期《Power On》，爆料称苹果公司正在进行关于为人工智能助手打造应用商店的内部讨论。 其中一种设想是，当用户下载某个 iPhone 应用时，相关的智能助手也会自动安装到用户设备上 —— 就像现在的 iMessage 扩展功能一样。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>IT之家 · 12-06 23:44</span>
+          <span class="score">指数 5</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.ithome.com/1/037/760.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.140s">
+        <div class="card-top"><span class="card-index">04</span></div>
+        <h3 class="news-title">英伟达 Game Ready 621.47 驱动引发用户投诉：黑屏、多款虚幻 5 游戏崩溃</h3>
+        <p class="news-desc">据科技媒体 TechPower Up 今天报道，英伟达近日推出的 Game Ready 621.47 驱动引发用户投诉，部分玩家反馈称，他们的电脑安装驱动后出现黑屏、游戏崩溃等问题。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>IT之家 · 12-06 19:47</span>
+          <span class="score">指数 5</span>
+        </div>
+      </a>
+      <a class="news-card no-desc " href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5iYVE4eE51UDVwYzgzSGl1SnNxcTNfOUlmcWJ1NEpuQ1pDeFpPcGZHYmlvWkk0azdlWXlleDByY09hZGRvVzc5azR4NDR6Q3ZCZVdrNVBFTTlOTzJJN3Jxa2VYb0xobUXSAWxBVV95cUxON2pBRmcwdTkwcHc1QW1lR1RZM0s2YUk5bnRXMGdEbHdDLWhCbjdZRjRzUDhUNVQ0Tk1WUjBYbVVFZFh3emc2SFhmR0pBb3JWZGxJckRsVnFpRERmMjB3aXhjLUNOeEhPcHNfaEs?oc=5" target="_blank" rel="noopener"
+         style="animation-delay:0.175s">
+        <div class="card-top"><span class="card-index">05</span><span class="hot-label">重磅</span></div>
+        <h3 class="news-title">OpenAI与Anthropic表示，其研究发现促使美国发布加密技术警告</h3>
+        
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>Google新闻 · 12-06 12:47</span>
+          <span class="score">指数 10</span>
+        </div>
+      </a></div>
+    </section>
+    <section class="news-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">MODELS & RESEARCH</div><h2>模型与研究。</h2></div>
+        <p>4 条更新</p>
+      </div>
+      <div class="news-grid">
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589604.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.210s">
+        <div class="card-top"><span class="card-index">06</span></div>
+        <h3 class="news-title">英国商业大臣认为专门规范人工智能的新法律出台不应过于仓促</h3>
+        <p class="news-desc">英国商业大臣乔纳森·雷诺兹日前表示，英国不应仓促出台一部专门规范人工智能的新法律。 他认为，若因此失去接触国外最前沿人工智能模型的机会，反而会损害英国利益，并使监管失去意义。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-07 02:31</span>
+          <span class="score">指数 2</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589574.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.245s">
+        <div class="card-top"><span class="card-index">07</span></div>
+        <h3 class="news-title">英伟达顶尖GPU价格首次“环比下跌”，需求崩了吗？</h3>
+        <p class="news-desc">半导体研究机构SemiAnalysis最新数据显示，英伟达顶级芯片B300和GB300的租赁合同价格在11月出现首次环比下跌，跌幅达10%，引发市场对人工智能算力需求见顶的担忧。 阅读全文</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-06 19:23</span>
+          <span class="score">指数 6</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589570.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.280s">
+        <div class="card-top"><span class="card-index">08</span></div>
+        <h3 class="news-title">SK海力士拟停产24GB LPDDR5X内存 手机运行千亿参数大模型的愿景面临现实阻力</h3>
+        <p class="news-desc">高通首席执行官克里斯蒂亚诺·安蒙此前曾表示，到2028年，智能手机有望在本地运行1000亿参数级别的大型语言模型。 然而，韩国存储巨头SK海力士计划于明年停止生产24GB LPDDR5X移动DRAM，这一消息可能给上述愿景带来重大冲击。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-06 19:14</span>
+          <span class="score">指数 3</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noopener"
+         style="animation-delay:0.315s">
+        <div class="card-top"><span class="card-index">09</span></div>
+        <h3 class="news-title">Claude预训练loss曲线公开！烧掉的算力远低预期</h3>
+        <p class="news-desc">Anthropic公开历代Claude训练底牌</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>量子位 · 12-05 17:19</span>
+          <span class="score">指数 6</span>
+        </div>
+      </a></div>
+    </section>
+    <section class="news-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">POLICY & REGULATION</div><h2>政策与监管。</h2></div>
+        <p>2 条更新</p>
+      </div>
+      <div class="news-grid">
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589586.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.350s">
+        <div class="card-top"><span class="card-index">10</span></div>
+        <h3 class="news-title">比特币止住四连跌 Anthropic和OpenAI表示将加快系统迁移</h3>
+        <p class="news-desc">特币周日止住连续四天累计近30%的跌势。 此前，市场担忧人工智能和量子计算可能威胁数字资产未来的安全性，导致这种最早的加密货币跌至近三年低点。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-07 00:14</span>
+          <span class="score">指数 7</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.ifanr.com/1698991?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener"
+         style="animation-delay:0.385s">
+        <div class="card-top"><span class="card-index">11</span></div>
+        <h3 class="news-title">刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁</h3>
+        <p class="news-desc">人类原本为量子计算时代准备的安全方案，如今也因为 AI 的到来，不得不提前启用。 #</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>爱范儿 · 12-06 07:42</span>
+          <span class="score">指数 7</span>
+        </div>
+      </a></div>
+    </section>
+    <section class="news-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">INDUSTRY PULSE</div><h2>行业动态。</h2></div>
+        <p>5 条更新</p>
+      </div>
+      <div class="news-grid">
+      <a class="news-card " href="https://www.cnbeta.com.tw/articles/tech/1589584.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.420s">
+        <div class="card-top"><span class="card-index">12</span></div>
+        <h3 class="news-title">美国司法部：目前没有证据表明英伟达或其CEO黄仁勋涉嫌犯罪</h3>
+        <p class="news-desc">12月6日晚，英伟达暗盘日内涨超7.37%。 消息面上，据央视新闻报道，当地时间12月6日，美国司法部长托德·布兰奇在接受采访时表示，美国司法部目前没有证据表明英伟达或其首席执行官黄仁勋涉嫌犯罪。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>cnBeta · 12-07 00:14</span>
+          <span class="score">指数 6</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.ithome.com/1/037/788.htm" target="_blank" rel="noopener"
+         style="animation-delay:0.450s">
+        <div class="card-top"><span class="card-index">13</span><span class="hot-label">重磅</span></div>
+        <h3 class="news-title">美司法部长布兰奇：没有证据显示黄仁勋和英伟达有犯罪行为</h3>
+        <p class="news-desc">据彭博社报道，美国司法部长托德・布兰奇当地时间 12 月 6 日在 ABC 新闻《This Week》节目中表示，司法部没有证据表明英伟达或其 CEO 黄仁勋实施了任何犯罪行为。 ▲ 托德・布兰奇布兰奇称，司法部正对“可能违反美国出口法律的各类公司”展开多项调查，英伟达一直在这些调查中协助司法部。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>IT之家 · 12-06 22:58</span>
+          <span class="score">指数 8</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank" rel="noopener"
+         style="animation-delay:0.450s">
+        <div class="card-top"><span class="card-index">14</span><span class="hot-label">重磅</span></div>
+        <h3 class="news-title">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</h3>
+        <p class="news-desc">OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>TechCrunch · 12-06 04:22</span>
+          <span class="score">指数 10</span>
+        </div>
+      </a>
+      <a class="news-card no-desc " href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQR25HTkdEbnpGWUc2b2J2LU9wYmQzLWY4d0FpNE5QN283RHZ1eGNNbndnZlBwUnFXYWtITTRuNE1TbnZjLWVNS1dOUXYybkpnbXd0aUdlQVduUUhtRkpSblZldDhQT1dMdVRIenNsNDk0M3pab0Z2WVpHWkdlX0xKbmFLdmZPZXFkbW9ZSE50bzVzV1lUUXBtZ0t5WXBiYjQ4amxxcWtKOFVxVGdDcW5lRjlITGJKYVVBZGFSYmc5UWl0dDVwbEdyZl8teDFSeXl5TXRGYnhkQdIB2gFBVV95cUxPRTh2Yko1YVJXSEJmUy1uUGlXUnQySURORTZLZXZzdEVnZnF6SEtZSDdKekZEUEs2c0pmT2Z3TG9xdUhVOXNxQnFKaDEzd0RkZW9SRV9SdjdZYlpHbXdlbkFScEFjOVJ4VU5ZMHU5bkhCZHUxOS1veXpyMmFlbDQ0SmVzOVdVbkdaWmJ6a2JUblVGTUJOY0JGWnhsUWtKVV9xd0Utb21lOFE3MlZWbXcxMVk0Si1xRlF5c0FSbU9SWjYzYjVlUTZsd0FWWmY5MEl0cjJsTUs4X0tZUQ?oc=5" target="_blank" rel="noopener"
+         style="animation-delay:0.450s">
+        <div class="card-top"><span class="card-index">15</span></div>
+        <h3 class="news-title">Anthropic、OpenAI再发声明，将提前将系统迁移到后量子加密</h3>
+        
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>Google新闻 · 12-06 03:11</span>
+          <span class="score">指数 6</span>
+        </div>
+      </a>
+      <a class="news-card " href="https://www.qbitai.com/2026/12/515393.html" target="_blank" rel="noopener"
+         style="animation-delay:0.450s">
+        <div class="card-top"><span class="card-index">16</span><span class="hot-label">重磅</span></div>
+        <h3 class="news-title">Claude之父：黄仁勋是个贪婪的人</h3>
+        <p class="news-desc">CEO顶着面包来开会，员工在Slack上跟他吵架，这就是Anthropic。</p>
+        <div class="card-link">阅读全文<span>›</span></div>
+        <div class="card-bottom">
+          <span>量子位 · 12-05 13:16</span>
+          <span class="score">指数 11</span>
+        </div>
+      </a></div>
+    </section>
+</main>
+
+<footer>
+  <div class="footer-row"><span>AI 晨报 · 由 ai_daily_report.py 自动生成</span>
+    <span>2026-12-07 08:38:20</span></div>
+  <div>重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+    数据来自量子位、IT之家、Google 新闻、TechCrunch 等公开 RSS 来源</div>
+</footer>
+<script>
+  (() => {
+    const dock = document.querySelector('.nav-glass');
+    const darkZones = Array.from(document.querySelectorAll('.lead-story, .embodied-section'));
+    let ticking = false;
+
+    const updateDockTheme = () => {
+      const top = dock.getBoundingClientRect().top;
+      const bottom = dock.getBoundingClientRect().bottom;
+      const overDark = darkZones.some(zone => {
+        const rect = zone.getBoundingClientRect();
+        return rect.top < bottom - 8 && rect.bottom > top + 8;
+      });
+      dock.classList.toggle('on-dark', overDark);
+      ticking = false;
+    };
+
+    const requestUpdate = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateDockTheme);
+      }
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    updateDockTheme();
+  })();
+</script>
+</body>
+</html>

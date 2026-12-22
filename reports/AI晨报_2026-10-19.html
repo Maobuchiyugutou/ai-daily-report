@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晨报 · 2026-10-19</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f5f7; color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* —— 全局导航：苹果官网深色半透明 —— */
+  nav {
+    position: sticky; top: 0; z-index: 100; height: 44px;
+    background: rgba(22, 22, 23, .8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .inner {
+    max-width: 1024px; margin: 0 auto; height: 44px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #f5f5f7;
+  }
+  nav .logo { font-weight: 600; letter-spacing: .02em; }
+  nav .date { color: #a1a1a6; }
+
+  /* —— Hero：苹果产品页式开场 —— */
+  .hero {
+    background: #fff; text-align: center;
+    padding: 88px 24px 72px; margin-bottom: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 14px; color: #6e6e73; letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 80px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .hero .sub { margin-top: 16px; font-size: 21px; color: #6e6e73; }
+  .hero .stats {
+    margin-top: 28px; font-size: 12px; color: #86868b;
+    letter-spacing: .02em;
+  }
+
+  /* —— 模块：苹果官网全幅 tile —— */
+  .module {
+    display: block; background: #fff; text-align: center;
+    padding: 64px 24px; margin-bottom: 10px;
+    animation: rise .6s cubic-bezier(.28,.11,.32,1) both;
+  }
+  .module-dark { background: #000; color: #f5f5f7; }
+  .m-eyebrow {
+    font-size: 14px; font-weight: 600; letter-spacing: .05em;
+    color: #f56300; margin-bottom: 16px;
+  }
+  .m-eyebrow-light { color: #b64400; }
+  .m-title {
+    font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    max-width: 820px; margin: 0 auto;
+  }
+  .m-sub {
+    margin: 18px auto 0; font-size: 17px; line-height: 1.6;
+    color: #a1a1a6; max-width: 640px;
+  }
+  .m-link {
+    display: inline-block; margin-top: 24px; font-size: 19px; color: #2997ff;
+  }
+  .module-dark:hover .m-link { text-decoration: underline; }
+  .m-meta { margin-top: 20px; font-size: 12px; color: #86868b; }
+
+  /* —— 半宽模块（TOP 2/3 及新闻 tile） —— */
+  .half-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .half-grid .module { margin-bottom: 0; }
+  .hl2-title {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.25; max-width: 480px; margin: 0 auto;
+  }
+
+  /* —— 分类标题：黑 + 灰 双色 —— */
+  .cat-head { max-width: 1024px; margin: 0 auto; padding: 72px 24px 20px; }
+  .cat-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+  .cat-head .gray { color: #6e6e73; }
+
+  /* —— 新闻 tile —— */
+  .tile { padding: 56px 24px; }
+  .tile-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #6e6e73; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .eb-hot { color: #b64400; }
+  .eb-sep { color: #d2d2d7; margin: 0 6px; font-weight: 400; }
+  .tile-title {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.35; max-width: 560px; margin: 0 auto;
+  }
+  .tile-desc {
+    margin: 12px auto 0; font-size: 14px; line-height: 1.6;
+    color: #6e6e73; max-width: 520px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-link { margin-top: 18px; font-size: 15px; color: #06c; }
+  .tile-link .chev, .m-link .chev { margin-left: 2px; }
+  .tile:hover .tile-link { text-decoration: underline; }
+  .tile-meta { margin-top: 16px; font-size: 12px; color: #86868b; }
+
+  /* —— 页脚：苹果式小号灰字 —— */
+  footer {
+    max-width: 1024px; margin: 48px auto 0; padding: 24px;
+    border-top: 1px solid #d2d2d7;
+    font-size: 12px; color: #6e6e73; line-height: 1.8;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* 苹果官网真实断点 734px */
+  @media (max-width: 734px) {
+    .half-grid { grid-template-columns: 1fr; }
+    .cat-head h2 { font-size: 32px; }
+    .hero { padding: 64px 20px 56px; }
+    .module { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="logo">AI 晨报</span>
+  <span class="date">2026年10月19日 · 周一</span>
+</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">2026年10月19日 · 周一</div>
+  <h1>今日 AI。</h1>
+  <p class="sub">重磅动态，先看头条。</p>
+  <div class="stats">收录 40 条资讯 · 聚合
+    7 个来源 · 自动甄选 3 条头条</div>
+</header>
+
+  <a class="module module-dark" href="https://www.ithome.com/1/014/623.htm" target="_blank" rel="noopener">
+    <div class="m-eyebrow">今日头条 · TOP 1</div>
+    <h2 class="m-title">消息称 AI 云厂商 Nscale IPO 估值目标遭投资者反对：砍半才有人买单</h2>
+    <p class="m-sub">IT之家 10 月 19 日消息，据彭博社报道，知情人士透露，在人工智能公司遭遇一系列市场挫折后，Nscale 公司的首次公开募股所追求的估值目标正面临阻力。知情人士称，这家获得英伟达投资的数据中心开发商原本寻求约 300 亿美元（IT之家注：现汇率约合 2,010.87 亿元人民币）的 IPO 估值。部分知情人士表示</p>
+    <span class="m-link">阅读全文<span class="chev">›</span></span>
+    <div class="m-meta">10-19 07:09 · IT之家 ·
+      重磅指数 21</div>
+  </a>
+
+  <section class="half-grid">
+    <a class="module hl2" href="https://www.ifanr.com/1684815?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 2</div>
+      <div class="hl2-title">早报｜曝苹果机械臂版HomeView正在开发/蔚来三季度销量首次超BBA/英伟达否认RTX 5090停产</div>
+      <div class="tile-desc">· 曝三星拟采用台积电 3nm 工艺，为英伟达定制 HBM · 智界拟取得独立造车资质，内部人士确认独立上市计划 · Tibo 回应 Codex 用户许愿：五项建议中有两项正在做#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 08:00 · 爱范儿 ·
+        重磅指数 17</div>
+    </a>
+    <a class="module hl2" href="https://www.ithome.com/1/014/628.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 3</div>
+      <div class="hl2-title">海外 AI 基建烧钱融资溢价飙升，Anthropic 借钱买芯片利息超 10%</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，据央视财经援引英国《金融时报》16 日报道，美国人工智能企业 Anthropic 正在以超过 10% 的收益率，吸引黑石集团为其芯片交易提供融资。这笔总额为 600 亿美元（IT之家注：现汇率约合 4,021.75 亿元人民币）的债务融资分为两部分：一是约 420 亿美元（现汇率约合 </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:39 · IT之家 ·
+        重磅指数 14</div>
+    </a>
+  </section>
+
+  <section class="cat-head"><h2>融资与并购。<span class="gray">
+    5 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/014/634.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.04s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>融资与并购</div>
+      <div class="tile-title">Character.AI 申请破产后续：绝大部分员工有望被迪士尼雇佣，前三年总计可获 1.8 亿美元薪酬</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，据彭博社报道，在 Character.AI 递交破产重组保护申请后，相关披露的文件显示，迪士尼已同意雇佣 Character.AI 的 60 多名员工（公开信息显示，该公司只有约 86 名员工），并在前三年累计向这批员工发放约 1.8 亿美元（IT之家注：现汇率约合 12.07 亿元人</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 08:09 · IT之家 · 重磅指数 9</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wV1BxdmhUMWw0TjJ6ZXphcXRQZDhtMGJtWkNmNnFueTBjS3B4TkpVdkF4R1laOHFXWWVucDdTVGtPOS1ZTmlCQU9ZTUdERUJ6Y0Q5U1VB?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.08s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">刚刚，OpenAI三个神秘模型曝光</div>
+      <div class="tile-desc">刚刚，OpenAI三个神秘模型曝光 投资界</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:15 · Google新闻 · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/014/622.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.12s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>融资与并购</div>
+      <div class="tile-title">Anthropic 拟设立“公共利益”基金，初始注入 5% 股份</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，当地时间 10 月 18 日，Anthropic 宣布，在获得股东批准的前提下，公司计划将 5% 的股份划入新设立的公共利益基金（Public Benefit Fund）；且随着这家人工智能巨头的估值增长，该基金持有的股份比例未来还可能进一步提升。该拟议的基金将作为一家全资拥有的有限责</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 06:52 · IT之家 · 重磅指数 8</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/movie/1582784.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">迪士尼大举吸纳Character.AI人才团队 计划聘用多数员工</div>
+      <div class="tile-desc">据披露的破产法庭文件显示，迪士尼已同意聘用人工智能聊天机器人公司Character.AI的大部分员工，这项人才收购行动也是Character.AI破产重组过程中的重要组成部分。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 00:34 · cnBeta · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582746.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.20s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>融资与并购</div>
+      <div class="tile-title">DeepSeek V4.1 Flash成本低到发指：1美元13亿Token</div>
+      <div class="tile-desc">DeepSeek 发布 V4.1 Flash-1017 大模型。在市场普遍期待国产 AI 大模型更新之际，DeepSeek 率先推出新版本，本次升级带来大幅性能提升。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 14:34 · cnBeta · 重磅指数 9</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>产品与发布。<span class="gray">
+    6 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/014/638.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">演员吴越被 AI 生成虚假带货视频，微信视频号回应称涉事账号已永久封禁、内容清空</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，演员吴越昨天发文，曝光微信视频号“花姐美肤日记”利用 AI 生成她的虚假带货视频。吴越公布的录屏显示，账号“花姐美肤日记”发布了一段“吴越”的 AI 视频，开头为“吴越”带货，随后配上吴越公开活动时的视频画面，用“吴越”的声音称“这个产品不是他们找我，是我找他们的…… 效果是真的非常直</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 08:27 · IT之家 · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/014/632.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.28s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">IT早报 1019：DeepSeek API 上线网页搜索抓取；苹果 iPhone Duo 首发日不卖现货；Anthropic 称 2030 年 AI 或让美国 GDP 增 50%...</div>
+      <div class="tile-desc">“IT早报”时间，大家好，现在是 2026 年 10 月 19 日星期一，今天的重要科技资讯有：1. DeepSeek API 已支持网页搜索和抓取，单价为每 1000 次成功请求 5 元DeepSeek 公告称，Search / Fetch 接口调用此前未计费，将于北京时间 2026 年 11 月 1 日 00:00</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:55 · IT之家 · 重磅指数 9</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/014/627.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.32s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">再也不是固定台词，AI 模组 NPCTalk 让《GTA 5》NPC 实现实时无脚本语音对话</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，一款名为 NPCTalk 的全新 AI 模组工具，为《侠盗猎车手 5》（GTA 5）带来了无脚本的实时对话功能。玩家可以直接和非玩家角色对话，角色会使用经 AI 克隆的原声进行回应。这个开源项目由 Universal Modder 开发，其目标是把同类功能拓展到几乎所有支持模组修改的游</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:34 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/014/615.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.36s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">索尼新专利曝光：AI 可在 GPU 渲染完成前预测下一帧画面，减少游戏卡顿</div>
+      <div class="tile-desc">IT之家 10 月 18 日消息，据科技媒体 TechSpot 今天报道，索尼最近申请一项专利，描绘以下场景：让 AI 在 GPU 完成渲染前预测下一帧画面，减少游戏画面卡顿，同时避免帧生成技术带来的额外延迟。IT之家从原报道获悉，这项技术能够解决帧生成的缺点，让显示画面不再等待两帧画面完成渲染，才能生成插入其中的中间</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 23:16 · IT之家 · 重磅指数 4</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582726.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.40s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">民间模组让AMD显卡运行DLSS光线重建 扩展支持至多项NVIDIA功能</div>
+      <div class="tile-desc">一名开发者发布DLSS-NR-on-AMD模组0.8.0版，声称可让AMD Radeon RDNA 3与RDNA 4显卡运行多项原本面向英伟达GPU的DLSS功能，包括DLSS超分辨率4.5、光线重建、帧生成和最高4倍多帧生成，也支持DLSS 5神经渲染。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 14:06 · cnBeta · 重磅指数 11</div>
+    </a>
+    <a class="module tile" href="https://www.qbitai.com/2026/10/504067.html" target="_blank" rel="noopener"
+       style="animation-delay:0.44s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">突发！DeepSeek新模型发布，超级性价比斩杀一切</div>
+      <div class="tile-desc">新版本V4.1-Flash-1017，还开放了自研搜索API</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-17 20:21 · 量子位 · 重磅指数 5</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>模型与研究。<span class="gray">
+    6 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/014/625.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.48s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">AI 系统 RFdiffusion3 能从原子层面设计蛋白质，可在实验中实现预期功能</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，可按单个原子组合来设计蛋白质与核酸的生成式人工智能系统 RFdiffusion3，其详细设计方案现已正式对外公布。借助 RFdiffusion3 全新设计出的蛋白质，能够在真实化学反应中实现预期功能。由美国华盛顿大学、英国牛津大学、英伟达等机构组成的国际联合研究团队，搭建出了这套可对单</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:22 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582782.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">Linux内核取消AI代码披露要求 Linus Torvalds称强制声明“极其愚蠢”</div>
+      <div class="tile-desc">Linux内核维护者日前达成共识，决定取消要求开发者披露人工智能辅助编程工具使用情况的规定。随着“Assisted-by”标签被正式废止，今后向Linux内核提交代码的开发者即使使用了大语言模型或其他AI工具，也无需在提交记录中专门说明。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 23:24 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE8yaW9Ncjhjc2F2cmVDLUZIWjctS3l0U3c2dkRMTERFYjJxOGtaUEhiQlc2Y3FLMzE4YnpPb1Z3ajVvUGFPREZIaDRFelllcnlkbGpHYWx5eS15NjRtX002ZTNEcXpwczZf?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">（经济观察）中国民企AI大模型在全球“圈粉”</div>
+      <div class="tile-desc">（经济观察）中国民企AI大模型在全球“圈粉” 中国新闻网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 20:24 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMickFVX3lxTE0zMHJIX0REZFk3Z0Z0S3F0NlI0TmViUHVPRExiWEZzVEROTDlMNjhkSmxvNEtCOFdLWm9GM05aWS04b1gzRG1yTFhHakdHMWhVMXlhYlp1NTQxUkVvVjV3dmpEajF6azVxbVQzR2hHRXVoUQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">山东深耕垂域大模型赋能实体产业</div>
+      <div class="tile-desc">山东深耕垂域大模型赋能实体产业 新浪网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 20:24 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582732.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">Anthropic联合创始人克拉克：AI能力快速进步 或大幅提振美国GDP</div>
+      <div class="tile-desc">Anthropic联合创始人杰克・克拉克周六称，人工智能能力飞速进步，将在所有领域带来更快速的变革。该公司内部模型预测，在特定条件下，到2030年AI可以让美国经济产出提升近50%。克拉克在曼谷的国际货币基金组织与世界银行年会上发言表示，需要开展国际合作，为这项具有变革性的技术制定“非同寻常且严苛的规则”，政策制定者采</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 14:22 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.qbitai.com/2026/10/503965.html" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">模型与研究</div>
+      <div class="tile-title">智谱新模型，懂法方面全球第一了</div>
+      <div class="tile-desc">AI的风还是刮到了法律圈</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-17 20:13 · 量子位 · 重磅指数 0</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>行业动态。<span class="gray">
+    20 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZUpnYVhkOUF2eEpkeWFuUUJyZ1RIWHNSbGZsdzg4RzlRVnpaazktQ082cC15X1dmTHJmamdqTEVtMGNWOTlxZlpUWERhZVNzXzJoQXdKUE52VUFhdDFlNS1YYjhPYXB4SXpFbTdxMUVVWTFGSnE1R3IwbjE4S3JpQWpPRjN0aExIVk9B?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>行业动态</div>
+      <div class="tile-title">【国际动态】OpenAI 将研发人形机器人，奥尔特曼称核心是打造“大脑”|山姆·阿尔特曼|ChatGPT|岗位|特斯拉|演示会</div>
+      <div class="tile-desc">【国际动态】OpenAI 将研发人形机器人，奥尔特曼称核心是打造“大脑”|山姆·阿尔特曼|ChatGPT|岗位|特斯拉|演示会 finance.sina.com.cn</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 08:20 · Google新闻 · 重磅指数 12</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFAwdGhKZ0c2Sm5sQ2czeXdqT3VuM3QyaGdVSFl4UnhJT2U5Q0lLS3JaRDFnVmtjS0JBNWFFcnotX0VYZnlkaHdLdTdjNW5zdVZzcjctTV85UFVsUWpyRDZaNmFvTlBSZzk2N3lTRGhLTmQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">生成式AI能从原子层面设计蛋白质</div>
+      <div class="tile-desc">生成式AI能从原子层面设计蛋白质 中国科技网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 08:05 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/014/631.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">受 AI 冲击，游戏反编译平台 decomp.dev 宣布关停</div>
+      <div class="tile-desc">IT之家 10 月 19 日消息，AI 氛围编码在模组圈子里的应用本就争议不断，如今这类前所未有的新浪潮，也让专门的平台陷入慌乱。热门平台 decomp.dev 已经选择停止运营。平台关停，不只是因为 AI 生成内容在该领域泛滥，更深层原因来自理念层面。这是一个逆向工程反编译社区，社区成员认为 AI 无法培育社群文化。</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:52 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1wdFFPTV93b3lCX3RVcDVVUkFGZDdIOF9rRnF2ODFORVlJeEw1LTRmY0swOGFzVDgzbmFUYjR1R1ZZUGxFUXE0SXhEd19TTk82LThsVU96cUJqay1YZDhOOFd3?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">财经早知道｜深化拓展“人工智能+”，国常会最新部署</div>
+      <div class="tile-desc">财经早知道｜深化拓展“人工智能+”，国常会最新部署 财新</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 07:02 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBzSVRjaW9nU1FWQ2ZXTFk1ZGZ0WEJXdFVDcmJtNVBxaThfWEdtTGNCbGFYVUgyZTZlVDdadFh2bWNjWjg2RTVvWHZn?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">山东：人工智能一人公司，不是让“一个人在战斗”</div>
+      <div class="tile-desc">山东：人工智能一人公司，不是让“一个人在战斗” 凤凰网山东</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 06:48 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/18/anthropic-says-its-committing-5-of-its-shares-to-a-public-benefit-fund/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Anthropic says it’s committing 5% of its shares to a ‘public benefit fund’</div>
+      <div class="tile-desc">Anthropic said that it will commit 5% of its shares to the fund.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 04:37 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582792.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">费城女子因阻拦送餐机器人被捕</div>
+      <div class="tile-desc">美国费城一名女子因多次阻挡一台Uber送餐机器人前进并拒绝离开其行进路线，最终被警方逮捕，并被指控扰乱公共秩序。这起事件被现场视频记录下来，在社交媒体和媒体报道推动下迅速引发广泛关注。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 03:13 · cnBeta · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1013541/a-woman-was-arrested-in-philly-for-blocking-a-delivery-robot" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">A woman was arrested in Philly for blocking a delivery robot</div>
+      <div class="tile-desc">Carolyn Marvin was arrested and charged with disorderly conduct after blocking the path of an Uber delivery robot and refusing to get out of the way. Marvin tol</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 02:28 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/18/disney-agrees-to-hire-the-majority-of-character-ais-workforce/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Disney agrees to hire the majority of Character.AI’s workforce</div>
+      <div class="tile-desc">The filing also says that the “vast majority” of Character.AI employees who were offered jobs at Disney accepted them. However, this is a stalking horse bid, so</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-19 00:30 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNc3VXbWJhTW82U0dMbmhTSldZUXM1YU9lbHdGTWY2VkVhR1F1b2xSWHY2b3BGbUc0N2szeDdtV0hfSHJYN1FuR01nN1RoRnNZdVpBOWtkNzctei1TQTZiQXBORTEtMEV6UDNIaGF4LWY4ekZvTHZaVVpNU2lxWlJrY1FvT1EwQXdp?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">第140届广交会：搭载人工智能技术新产品集中登场</div>
+      <div class="tile-desc">第140届广交会：搭载人工智能技术新产品集中登场 新华网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 22:04 · Google新闻 · 重磅指数 4</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1uUmlpSW9HRmlQbmZsQi0tZDJGbjRPeWtjWmlQN2h3bDdzV1YtZUJHUlhtd0xqTlNTQVUyTlpFeGVyYnpQR0FzU21wZDQzR0hEV3NaNWExNExNR2g4U1E?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">北京大学学生用AI干什么？这场人工智能学生科技节告诉你</div>
+      <div class="tile-desc">北京大学学生用AI干什么？这场人工智能学生科技节告诉你 京报网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 21:41 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582766.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">英伟达定制HBM计划促成罕见合作 三星与台积电联手开发3纳米基底芯片</div>
+      <div class="tile-desc">随着人工智能市场对高带宽内存（HBM）的需求不断攀升，英伟达正在推动一项前所未有的供应链整合计划。根据最新消息，英伟达为下一代AI加速器开发的定制高带宽内存NVHBM，将促使长期竞争的三星电子和台积电展开合作，共同打造基于3纳米工艺的基底芯片（Base Die）。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 20:13 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uOVk4NFJ6YWNVRDBicERQSDlEZldDXzJ1MGNVOTBoZWJjNF9yQTQ1akFOZHNSYmZkVDJjSGtKU2ctUkNuLVVHZjhLRjdCWno1TWVNQmZfOGtCSnFFYzYybQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">多家期刊拒绝人工智能参与撰写稿件，润色也不行</div>
+      <div class="tile-desc">多家期刊拒绝人工智能参与撰写稿件，润色也不行 ThePaper.cn</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 20:13 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/science/1582764.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">OpenAI之后 AI再破广义黎曼猜想</div>
+      <div class="tile-desc">不到十天，数学界经历了一场终极过山车！10月6日，OpenAI宣称AI证明了准黎曼假设。数学家 Alex Kontororvin直言：如果有人觉得了这一成果，那他肯定能立刻获得菲尔茨奖，毫无悬念 ! 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 18:15 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582758.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">苹果有望率先采用1.4纳米工艺芯片 台积电加速量产应对AI需求激增</div>
+      <div class="tile-desc">随着人工智能热潮持续推高先进芯片需求，苹果有望在未来几年率先采用台积电最新的1.4纳米制程技术。业内分析认为，台积电正加快推进其代号A14（Angstrom）的1.4纳米工艺量产计划，目标是在2028年上半年启动大规模生产，而苹果预计将成为首批采用该工艺的客户之一。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 18:11 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582736.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">央视评豆包手机遭上百款App拒绝：AI真正落地必然经历产业碰撞</div>
+      <div class="tile-desc">日前，豆包手机助手遭超百款App拒绝操作一事引发广泛关注。并不是说这些App在豆包手机上无法使用，而是这些应用禁止“豆包手机助手”帮助用户来操控应用。这么方便的功能，各大App为啥联手说“不”？ 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 14:30 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/17/meta-removes-language-that-raised-scraping-and-ai-training-concerns/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Meta removes language that raised scraping and AI training concerns</div>
+      <div class="tile-desc">A Meta spokesperson insisted that the updated terms did not reflect a change in the way Meta crawls the web.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 05:31 · TechCrunch · 重磅指数 7</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/17/anthropic-says-its-workforce-has-become-less-junior-and-is-spending-more-time-in-meetings/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Anthropic says its workforce has become less junior and is spending more time in meetings</div>
+      <div class="tile-desc">The composition of Anthropic’s workforce and the type of work getting done have changed significantly in the past year.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 04:21 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/17/replit-is-no-longer-working-with-anthropic-ceo-says/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>行业动态</div>
+      <div class="tile-title">Replit makes OpenAI its default over Anthropic, CEO says</div>
+      <div class="tile-desc">Over the weekend, Masad clarified that OpenAI would replace Anthropic as its default model provider. Claude will still be available to customers on the platform</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-18 02:48 · TechCrunch · 重磅指数 11</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/tech/1012846/meta-business-terms-scrape-news-publishers" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Meta’s new terms may allow it to train AI on news sites for free</div>
+      <div class="tile-desc">Meta's new terms appear to give it permission to crawl and scrape websites "associated" with the businesses that use its platforms - including online publishers</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-17 23:08 · The Verge · 重磅指数 3</div>
+    </a>
+  </section>
+
+<footer>由 ai_daily_report.py 自动生成 · 2026-10-19 08:47:52<br>
+重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+数据来源：量子位 / IT之家 / cnBeta / 爱范儿 / Google 新闻 / TechCrunch / The Verge</footer>
+</body>
+</html>

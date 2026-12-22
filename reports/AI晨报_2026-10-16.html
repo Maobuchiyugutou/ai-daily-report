@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晨报 · 2026-10-16</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue",
+                 Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f5f7; color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* —— 全局导航：苹果官网深色半透明 —— */
+  nav {
+    position: sticky; top: 0; z-index: 100; height: 44px;
+    background: rgba(22, 22, 23, .8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .inner {
+    max-width: 1024px; margin: 0 auto; height: 44px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #f5f5f7;
+  }
+  nav .logo { font-weight: 600; letter-spacing: .02em; }
+  nav .date { color: #a1a1a6; }
+
+  /* —— Hero：苹果产品页式开场 —— */
+  .hero {
+    background: #fff; text-align: center;
+    padding: 88px 24px 72px; margin-bottom: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 14px; color: #6e6e73; letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 80px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.05;
+  }
+  .hero .sub { margin-top: 16px; font-size: 21px; color: #6e6e73; }
+  .hero .stats {
+    margin-top: 28px; font-size: 12px; color: #86868b;
+    letter-spacing: .02em;
+  }
+
+  /* —— 模块：苹果官网全幅 tile —— */
+  .module {
+    display: block; background: #fff; text-align: center;
+    padding: 64px 24px; margin-bottom: 10px;
+    animation: rise .6s cubic-bezier(.28,.11,.32,1) both;
+  }
+  .module-dark { background: #000; color: #f5f5f7; }
+  .m-eyebrow {
+    font-size: 14px; font-weight: 600; letter-spacing: .05em;
+    color: #f56300; margin-bottom: 16px;
+  }
+  .m-eyebrow-light { color: #b64400; }
+  .m-title {
+    font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    max-width: 820px; margin: 0 auto;
+  }
+  .m-sub {
+    margin: 18px auto 0; font-size: 17px; line-height: 1.6;
+    color: #a1a1a6; max-width: 640px;
+  }
+  .m-link {
+    display: inline-block; margin-top: 24px; font-size: 19px; color: #2997ff;
+  }
+  .module-dark:hover .m-link { text-decoration: underline; }
+  .m-meta { margin-top: 20px; font-size: 12px; color: #86868b; }
+
+  /* —— 半宽模块（TOP 2/3 及新闻 tile） —— */
+  .half-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .half-grid .module { margin-bottom: 0; }
+  .hl2-title {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.25; max-width: 480px; margin: 0 auto;
+  }
+
+  /* —— 分类标题：黑 + 灰 双色 —— */
+  .cat-head { max-width: 1024px; margin: 0 auto; padding: 72px 24px 20px; }
+  .cat-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+  .cat-head .gray { color: #6e6e73; }
+
+  /* —— 新闻 tile —— */
+  .tile { padding: 56px 24px; }
+  .tile-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #6e6e73; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .eb-hot { color: #b64400; }
+  .eb-sep { color: #d2d2d7; margin: 0 6px; font-weight: 400; }
+  .tile-title {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    line-height: 1.35; max-width: 560px; margin: 0 auto;
+  }
+  .tile-desc {
+    margin: 12px auto 0; font-size: 14px; line-height: 1.6;
+    color: #6e6e73; max-width: 520px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-link { margin-top: 18px; font-size: 15px; color: #06c; }
+  .tile-link .chev, .m-link .chev { margin-left: 2px; }
+  .tile:hover .tile-link { text-decoration: underline; }
+  .tile-meta { margin-top: 16px; font-size: 12px; color: #86868b; }
+
+  /* —— 页脚：苹果式小号灰字 —— */
+  footer {
+    max-width: 1024px; margin: 48px auto 0; padding: 24px;
+    border-top: 1px solid #d2d2d7;
+    font-size: 12px; color: #6e6e73; line-height: 1.8;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* 苹果官网真实断点 734px */
+  @media (max-width: 734px) {
+    .half-grid { grid-template-columns: 1fr; }
+    .cat-head h2 { font-size: 32px; }
+    .hero { padding: 64px 20px 56px; }
+    .module { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="logo">AI 晨报</span>
+  <span class="date">2026年10月16日 · 周五</span>
+</div></nav>
+
+<header class="hero">
+  <div class="eyebrow">2026年10月16日 · 周五</div>
+  <h1>今日 AI。</h1>
+  <p class="sub">重磅动态，先看头条。</p>
+  <div class="stats">收录 40 条资讯 · 聚合
+    6 个来源 · 自动甄选 3 条头条</div>
+</header>
+
+  <a class="module module-dark" href="https://www.ifanr.com/1684579?utm_source=rss&utm_medium=rss&utm_campaign=" target="_blank" rel="noopener">
+    <div class="m-eyebrow">今日头条 · TOP 1</div>
+    <h2 class="m-title">早报｜库克确认苹果AI国行本月推出/《GTA6》全新宣传片发布/特努斯：AI不会让iPhone消失</h2>
+    <p class="m-sub">· iPhone Duo 维修价格公布，内屏损坏预估 7998 元 · 蚂蚁阿福与支付宝 AI 支付入选《时代》年度最佳发明 · Anthropic IPO 估值预期降温，部分投资者讨论 1.5 万亿美元#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+    <span class="m-link">阅读全文<span class="chev">›</span></span>
+    <div class="m-meta">10-16 08:07 · 爱范儿 ·
+      重磅指数 26</div>
+  </a>
+
+  <section class="half-grid">
+    <a class="module hl2" href="https://www.ithome.com/1/013/710.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 2</div>
+      <div class="hl2-title">IT早报 1016：库克称苹果智能月底在华测试；尊界回应三部门联合调查刹车踏板支架断裂问题；微软宣布优化 Win11 内存管理；DeepSeek 宕机 5 小时补偿公布...</div>
+      <div class="tile-desc">“IT早报”时间，大家好，现在是 2026 年 10 月 16 日星期五，今天的重要科技资讯有：1. 库克：苹果智能 Apple Intelligence 月底在华发布测试版本，但不包括 Siri AI库克确认 Apple Intelligence 及通义千问、通义万相已获批准，首批功能覆盖实时翻译、书写工具、照片清除</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:59 · IT之家 ·
+        重磅指数 19</div>
+    </a>
+    <a class="module hl2" href="https://www.ithome.com/1/013/716.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="m-eyebrow m-eyebrow-light">今日头条 · TOP 3</div>
+      <div class="hl2-title">苹果 Meta 破冰合作：两台 512GB 内存 Mac Studio 本地跑“美国最强开源 AI 模型”</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，科技媒体 MacRumors 今天（10 月 16 日）发布博文，报道称 Meta 和苹果公司破冰合作，可以在两台 Mac Studio 上本地运行“迄今性能最强的美国公开权重模型”Muse Spark Open。IT之家今天曾报道，Meta 推出开源权重模型 Muse Spark O</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 08:24 · IT之家 ·
+        重磅指数 13</div>
+    </a>
+  </section>
+
+  <section class="cat-head"><h2>融资与并购。<span class="gray">
+    1 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/013/702.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.04s">
+      <div class="tile-eyebrow">融资与并购</div>
+      <div class="tile-title">亚马逊旗下 Bee 推出两款 AI 录音产品：可穿戴设备 Frontier、手机磁吸配件 Eclipse，74.99 美元起</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，当地时间 10 月 15 日，亚马逊宣布旗下公司 Bee 推出两款 AI 录音产品：Bee Frontier 与 Bee Eclipse，旨在帮助用户记录日常重要对话与琐碎细节，并将其沉淀为待办事项、摘要和洞察。官方表示，隐私安全是其坚守的红线，对于所有 Bee 硬件，原始音频不被存储</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:20 · IT之家 · 重磅指数 7</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>产品与发布。<span class="gray">
+    9 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.ithome.com/1/013/715.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.08s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">快手可灵 AI 模型 Kling 4.0 全量上线，单次生成视频最长可达 30 秒</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，快手可灵 AI 昨晚宣布，Kling 4.0 正式全量上线 klingai.com。4K、1080p 的 10-bit HDR 格式输出即将上线创作页面同步全面升级，提供更灵活、更自由的创作体验Kling 4.0 能力接入 MCP / CLI，走向更多创作场景面向企业客户与开发者的 A</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 08:22 · IT之家 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/713.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.12s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">英伟达 RTX 5090 旗舰显卡恐迎“绝版”时刻：官方商城消失、零售商标注“不销售”</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，科技媒体 Tom's Hardware 发布博文，报道称英伟达美国官方 Marketplace 显卡商城于昨日（10 月 15 日）移除 GeForce RTX 5090 显卡，进一步加剧了外界对其停产或退出消费级市场的猜测。IT之家查询英伟达中国官网，RTX 5090 D v2 显卡</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 08:11 · IT之家 · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/707.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.16s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">英伟达 CEO 黄仁勋自述：当年为了联系台积电，我打了好几次电话都没人回</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，据《商业内幕》15 日报道，在英伟达成为 AI 巨头之前，CEO 黄仁勋曾为联系台积电费尽周折：接连打电话，却始终没人回电。在 14 日发布的一段播客访谈中，黄仁勋讲述了自己最初如何联系上台积电创始人张忠谋。上世纪 90 年代末，英伟达需要寻找代工厂生产图形芯片。当时芯片代工产能紧张，</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:37 · IT之家 · 重磅指数 13</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/706.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.20s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">宣称“美国最强开源 AI 模型”：Meta 发布 Muse Spark Open</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，当地时间 10 月 15 日，Meta 发布了开放权重 AI 模型 Muse Spark Open。Meta 官方宣称，Muse Spark Open 是迄今为止能力最强的美国开放权重模型。Muse Spark Open 采用原生多模态架构，总参数量达 816B（其中激活参数 42B）</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:36 · IT之家 · 重磅指数 8</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582426.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.24s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">特朗普发布白宫翻新前后对比照被发现使用AI修改 柱子细节引发质疑</div>
+      <div class="tile-desc">美国总统唐纳德·特朗普近日在社交平台Truth Social上发布多张白宫翻新后的照片，展示白宫南侧外立面、新入口和直升机停机坪等区域的改造成果。不过，其中一张用于对比白宫柱子翻新前后效果的照片引发了争议。这张对比图存在多处不一致之处，Google的SynthID检测工具也将其标记为使用OpenAI工具生成或编辑的图像</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:31 · cnBeta · 重磅指数 8</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582420.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.28s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">Google调整AI搜索呈现方式 强化链接展示以回应出版商流量担忧</div>
+      <div class="tile-desc">Google宣布对AI搜索功能进行多项更新，重点提升AI生成答案中的网页链接可见度，让用户更容易访问原始内容网站。此举被视为该公司在人工智能搜索快速普及背景下，对出版商和内容创作者流量担忧作出的最新回应。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:48 · cnBeta · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582416.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.32s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">英伟达与思科推出新一代高速光模块USFP 单通道速率达400Gbps</div>
+      <div class="tile-desc">随着人工智能模型规模不断扩大，数据中心对网络带宽的需求正在快速增长。英伟达与思科于2026年10月12日宣布联合开发新一代高密度可插拔光模块Ultra-Dense Small Form Factor Pluggable（USFP），旨在提升AI数据中心内部的网络连接能力，在有限的设备空间内传输更多数据，同时降低网络通信</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:46 · cnBeta · 重磅指数 5</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582406.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.36s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>产品与发布</div>
+      <div class="tile-title">Meta携手苹果将8160亿参数AI模型引入Mac Studio</div>
+      <div class="tile-desc">Meta于10月15日发布开放权重人工智能模型Muse Spark Open，并与苹果合作，针对Mac Studio优化该模型的本地运行方案。Meta表示，该模型拥有8160亿个总参数，其中每次推理实际激活的参数约为420亿，支持长达100万Token的上下文窗口，重点面向编程、复杂推理和AI代理任务。通过两台搭载M5</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:37 · cnBeta · 重磅指数 8</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582398.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.40s">
+      <div class="tile-eyebrow">产品与发布</div>
+      <div class="tile-title">​传闻称英特尔GPU D系列将推出512GB超大显存版本 面向AI推理市场竞争升级</div>
+      <div class="tile-desc">最新供应链消息显示，英特尔合作伙伴正在准备基于GPU D系列加速卡打造拥有512GB显存容量的定制版本。如果消息属实，这将成为目前市场上显存容量最高的一类AI加速产品之一，并进一步强化英特尔在人工智能推理领域的布局。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 00:26 · cnBeta · 重磅指数 5</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>模型与研究。<span class="gray">
+    1 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQajRLRWt0WkhZOUxlYU5TMUNZS0xsVkpuejZ1QU9GY3RHNUk0eXZFYnYyRkJqWmRCdWJ2TGxIMGFETnpnWWQwMlpwM0FTaFpJVjc0bWJTNkszSHVINXJlNkZrYnFGYk9XY3RpSVEySUtCTnFES2FZTE5aZ1lLQWNBdFhaNHpSSWZ0cmc?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.44s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>模型与研究</div>
+      <div class="tile-title">OpenAI伦敦员工人均年薪达230万英镑AI研究员占据最高档薪酬|人均薪酬|ChatGPT|资本市场|威斯敏斯特|英国</div>
+      <div class="tile-desc">OpenAI伦敦员工人均年薪达230万英镑AI研究员占据最高档薪酬|人均薪酬|ChatGPT|资本市场|威斯敏斯特|英国 finance.sina.com.cn</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:18 · Google新闻 · 重磅指数 9</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>政策与监管。<span class="gray">
+    2 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582412.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.48s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">沃尔沃扩大与英伟达合作 下一代车型将搭载新自动驾驶技术栈</div>
+      <div class="tile-desc">沃尔沃汽车宣布扩大与英伟达的长期合作，将把英伟达Hyperion传感器与计算架构、Halos OS安全系统，以及Alpamayo自动驾驶软件栈整合到未来车型中。双方称，新平台目标是帮助汽车应对从高速公路、繁忙城市道路到停车场等复杂场景，并逐步引入“脱眼”和“脱手”驾驶功能。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:41 · cnBeta · 重磅指数 4</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/690.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">政策与监管</div>
+      <div class="tile-title">沃尔沃与英伟达扩大合作，进一步提升未来车型自动驾驶安全性</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，沃尔沃汽车通过新闻稿宣布扩大与英伟达的合作，利用双方近十年积累的技术经验，进一步提升未来车型的自动驾驶安全性。新技术将结合沃尔沃汽车在车辆安全领域的经验与英伟达 Hyperion 传感器及计算架构，让未来的沃尔沃车型能够安全应对高速公路、繁忙的城市道路和停车等复杂场景，实现从出发地到目</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 01:37 · IT之家 · 重磅指数 4</div>
+    </a>
+  </section>
+  <section class="cat-head"><h2>行业动态。<span class="gray">
+    24 条更新</span></h2></section>
+  <section class="half-grid">
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/when-it-came-to-cal-ais-viral-success-a-small-army-of-influencers-paid-off/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">When it came to Cal AI’s viral success, a small army of influencers paid off</div>
+      <div class="tile-desc">The company generated over $30 million in revenue in two years and was acquired by MyFitnessPal for an undisclosed amount of money in March.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:44 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9KLTNPYUk5RVItZk9rczc0OGNVLVk1cjJBSmFUUmpMUHI3a2lWZ3JkamFpTVZUeVlyX1l6aHNzYk04REFPOU9iWmNSYlBNVlpXbjhaMVBfLVJ0aGM3UEN4eW5FUFQ4Y3lCOXRvbw?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">【特别关注】人工智能浪潮：全球南方现代化的机遇与挑战</div>
+      <div class="tile-desc">【特别关注】人工智能浪潮：全球南方现代化的机遇与挑战 中国社会科学网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:43 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/703.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">OpenAI 智能体 dots 负责人：有了 AI，人们可以选择更努力工作，也可以选择少干点活</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，据《商业内幕》报道，AI 领域的激烈竞争让科技从业者加班加点，但 OpenAI 企业产品负责人、旗下新款 AI 智能体 dots 负责人亚历山大 · 恩比里科斯认为，AI 也可以帮助人们大幅减少工作时间。当地时间 15 日，恩比里科斯在 TechCrunch Disrupt 大会上指出</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 07:24 · IT之家 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.ithome.com/1/013/698.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">谷歌在量子计算取得突破，“魔态培育”技术使 Willow 芯片错误率降低约 40 倍</div>
+      <div class="tile-desc">IT之家 10 月 16 日消息，当地时间 10 月 15 日，谷歌宣布其量子人工智能团队已通过实验证实、攻克了量子计算的一个核心瓶颈：在 Willow 量子芯片上成功验证了一项名为“魔态培育（Magic State Cultivation）”技术的实用可行性，与未采用该技术相比，将量子计算错误率降低了约 40 倍。相</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:49 · IT之家 · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE10MVVtUXVtSFFDWEJUdmFJVFhuYjZLd2l4ZE5mc1c5c0U2ZExGUTJ4cWJPcGVibmZjcS1ucXUwZWhlbjA2cDRYR3JLUEo5R2QxSlRrVG5EaEt5TFRJaFV6WDFZU0M0Yl9rTFFV?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">重庆搭建人工智能“试验场” AI应用进车间、进医院、进火锅店</div>
+      <div class="tile-desc">重庆搭建人工智能“试验场” AI应用进车间、进医院、进火锅店 华龙网</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:45 · Google新闻 · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/ai-artificial-intelligence/1012510/openai-chatgpt-google-chrome-tabs" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow"><span class="eb-hot">重磅</span><span class="eb-sep">·</span>行业动态</div>
+      <div class="tile-title">ChatGPT can peek at your Chrome tabs now</div>
+      <div class="tile-desc">OpenAI's ChatGPT Atlas browser is gone, but now ChatGPT's Google Chrome extension is getting some upgrades that allow it to use the browser tabs you already hav</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:43 · The Verge · 重磅指数 12</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/games/1012512/sega-total-war-shogun-2-remaster-pulled" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Sega pulls Total War: Shogun 2 remaster from sale following disastrous launch</div>
+      <div class="tile-desc">Sega is removing Total War: Shogun 2 - Complete Edition from storefronts following a disastrous launch where users complained about issues like bugs and upscali</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 06:35 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/entertainment/1012438/hollywood-tech-backlash-you-can-see-everything-musk-the-social-reckoning-artificial" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">The tech backlash is now in theaters</div>
+      <div class="tile-desc">Though movies about disruptive tech founders are nothing new, 2026 has been unusually stacked with features that take a much more critical look at how Silicon V</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 05:39 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/policy/1012445/donald-trump-ai-photo-white-house-rennovation-column" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Trump posts AI-edited photo to brag about White House restoration work</div>
+      <div class="tile-desc">President Donald Trump posted a series of photos on Truth Social showing off renovations to the White House - but one of them appears to be modified with AI. Th</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 05:32 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582422.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">RTX 5090从NVIDIA官方商城下架 引发停产与新品接替猜测</div>
+      <div class="tile-desc">英伟达旗舰级消费显卡GeForce RTX 5090近日被发现已从公司官方在线商城中移除，此举迅速引发业界对于该产品可能停产或即将被后续型号取代的猜测。由于RTX 5090是Blackwell架构消费级产品线中的最高端型号之一，其状态变化受到硬件市场广泛关注。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 04:05 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/meta-launches-an-open-weight-model-that-runs-on-macs/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Meta launches an open</div>
+      <div class="tile-desc">Meta and Apple have teamed up for the launch of the social media giant's newest model, Muse Spark Open, which will run locally on Apple silicon.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 04:04 · TechCrunch · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/tech/1012374/bluesky-ai-attie-small-social-games-apps" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Bluesky’s AI tool now lets you make games and apps to share on social</div>
+      <div class="tile-desc">Bluesky's Attie AI tool, which initially launched earlier this year as a way to use AI to build your own feeds, now lets you make "small" social apps like games</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:57 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/amazon-devices-chief-panos-panay-sees-a-future-where-ai-devices-replace-the-need-to-use-apps/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Amazon devices chief Panos Panay sees a future where AI devices replace the need to use apps</div>
+      <div class="tile-desc">Speaking at TechCrunch Disrupt, Amazon devices chief Panos Panay described a future where ambient AI devices work in the background, anticipating users' needs i</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:55 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582418.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Google新闻AI试点计划扩容至400多家媒体 美国地方新闻机构加入合作</div>
+      <div class="tile-desc">Google正在加快将生成式人工智能技术引入新闻生态体系。根据最新公布的信息，Google新闻AI试点计划已新增一批媒体合作伙伴，使参与该项目的出版机构总数超过400家，覆盖全球多个国家和地区，同时首次大规模吸纳美国地方新闻媒体加入。 阅读全文</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:47 · cnBeta · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/tech/1011938/muse-ai-data-friends-consent" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Friends don’t let friends feed their data to AI agents</div>
+      <div class="tile-desc">There's a growing trend in the consumer tech world: gadgets designed to spy on everything and everyone around you, regardless of whether or not anyone else actu</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:20 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/anthropic-is-letting-metr-researchers-look-under-the-hood-with-employee-level-access/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Anthropic is letting METR researchers look under the hood with employee</div>
+      <div class="tile-desc">METR will publish its own assessments of Anthropic’s risks, incidents, and practices, and the frontier AI model maker has given up the right to block them.</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:14 · TechCrunch · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/tech/1011996/microsoft-windows-rtx-spark-platform-changes-notepad" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">How Windows is being optimized for Nvidia’s RTX Spark laptops</div>
+      <div class="tile-desc">Microsoft and Nvidia held a launch party for the first wave of RTX Spark laptops last week in San Francisco, where a new wave of AI PCs took center stage amid a</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 03:09 · The Verge · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/bluesky-expands-its-ai-powered-attie-app-to-let-anyone-build-websites-games-and-more/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Bluesky expands its AI-powered Attie app to let anyone build websites, games, and more</div>
+      <div class="tile-desc">Bluesky is bringing “social vibe coding” to its experimental Attie platform, allowing users to create interactive experiences like games, quizzes, and websites </div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 02:56 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/news/1012293/meta-apple-muse-spark-open-ai-model-mlx" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Meta and Apple team up to make Muse AI models run better on Macs</div>
+      <div class="tile-desc">Meta announced the Muse Spark Open AI model today, claiming that it's the "most capable US open-weight model to date." But the company also says that it's the "</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 02:15 · The Verge · 重磅指数 6</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBCT043UDlCaVhYX2s4aXUtUkxTSk1KSGlNdWhrRzNxVkIzMkpGWlRtMWMyWmFEbW1PbG5PUjVBdHpjZ2ZuTWFYVDFoU3NLNnVYNEdQdDFRWQ?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">联合国警告：人工智能、绿色能源和经济转型可能导致弱势群体被抛在后面</div>
+      <div class="tile-desc">联合国警告：人工智能、绿色能源和经济转型可能导致弱势群体被抛在后面 UN News</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 02:13 · Google新闻 · 重磅指数 2</div>
+    </a>
+    <a class="module tile" href="https://techcrunch.com/2026/10/15/last-chance-to-save-up-to-200-on-techcrunch-founder-summit-early-booking-ends-oct-16/" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Last chance to save up to $200 on your TechCrunch Founder Summit pass: Early booking ends October 16</div>
+      <div class="tile-desc">Savings of up to $200 end October 16 for TechCrunch Founder Summit. These savings for Founder and Investor Passes vanish after Friday. Join 1,000 founders and i</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 02:00 · TechCrunch · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://www.theverge.com/report/1011927/instagram-celebrity-ai-slop-likeness-taylor-swift-mia-goth" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">Nobody is safe from celebrity AI deepfakes</div>
+      <div class="tile-desc">In hindsight, the post on Instagram should have raised more red flags. The image purported to show actress Mia Goth, just days after filing for divorce from act</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 01:45 · The Verge · 重磅指数 0</div>
+    </a>
+    <a class="module tile" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBFeHF3RU05UTRpMHMwejM0LVFMZHJDU2xPQ3NUWGR0RHlOTzV6LVZzcTMzRGRfNEZDNkZPWEo0R3otT2J3UUJvOHplbElCOHBibmdNRDlSdEQ4NUVGc2lMTA?oc=5" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">德国政府计划与英伟达展开合作 以推动人工智能在工业领域的应用</div>
+      <div class="tile-desc">德国政府计划与英伟达展开合作 以推动人工智能在工业领域的应用 东方财富</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 01:02 · Google新闻 · 重磅指数 3</div>
+    </a>
+    <a class="module tile" href="https://www.cnbeta.com.tw/articles/tech/1582400.htm" target="_blank" rel="noopener"
+       style="animation-delay:0.50s">
+      <div class="tile-eyebrow">行业动态</div>
+      <div class="tile-title">三星拟将Galaxy手机显示驱动芯片供应商扩至两家 考虑引入格芯</div>
+      <div class="tile-desc">三星电子正在考虑为OLED版Galaxy手机的显示驱动芯片（DDI）增加第二家代工供应商，以降低对台湾联电（UMC）的依赖。韩国ZDNet援引业内人士称，三星目前由自家系统LSI部门设计相关芯片，再全部交由UMC代工；若计划推进，三星可能从2027年底起在部分中低端Galaxy A系列手机中采用格芯（GlobalFou</div>
+      <div class="tile-link">阅读全文<span class="chev">›</span></div>
+      <div class="tile-meta">10-16 00:26 · cnBeta · 重磅指数 0</div>
+    </a>
+  </section>
+
+<footer>由 ai_daily_report.py 自动生成 · 2026-10-16 08:39:59<br>
+重磅指数 = 大厂光环 + 事件分量 + 跨源热度 ·
+数据来源：量子位 / IT之家 / cnBeta / 爱范儿 / Google 新闻 / TechCrunch / The Verge</footer>
+</body>
+</html>
