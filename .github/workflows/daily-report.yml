@@ -2,8 +2,8 @@ name: Generate and publish AI daily report
 
 on:
   schedule:
-    # 每天北京时间 08:00（UTC 00:00）运行
-    - cron: "0 0 * * *"
+    # 每天北京时间 08:17（UTC 00:17）运行，避开整点调度高峰
+    - cron: "17 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -49,6 +49,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update AI daily report"
+          git pull --rebase -X theirs origin main
           git push
 
       - name: Configure Pages

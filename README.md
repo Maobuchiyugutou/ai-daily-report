@@ -2,7 +2,7 @@
 
 # AI 晨报
 
-**每天 08:00，把全球 AI 重要进展整理成一份简洁日报。**
+**每天 08:17，把全球 AI 重要进展整理成一份简洁日报。**
 
 中文优先 · 大事优先 · 云端自动更新 · 独立 HTML 页面
 
@@ -55,7 +55,7 @@
 
 自动化配置位于 [.github/workflows/daily-report.yml](.github/workflows/daily-report.yml)：
 
-1. 每天北京时间 **08:00** 配置 Python 并抓取新闻。
+1. 每天北京时间 **08:17** 配置 Python 并抓取新闻。
 2. 生成最新日报，并将更新提交到 `main` 分支。
 3. 将 `reports` 目录发布到 GitHub Pages。
 
