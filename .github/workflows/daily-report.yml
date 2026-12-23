@@ -36,6 +36,12 @@ jobs:
       - name: Generate report
         run: python ai_daily_report.py --force
 
+      - name: Verify report date and latest entry
+        run: |
+          report="reports/AI晨报_$(date +%F).html"
+          test -s "$report"
+          cmp -s "$report" reports/latest.html
+
       - name: Commit updated reports
         env:
           GIT_AUTHOR_NAME: "github-actions[bot]"

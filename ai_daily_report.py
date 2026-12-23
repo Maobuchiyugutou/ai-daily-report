@@ -1165,7 +1165,7 @@ def main():
         news = collect_news()
     if not news:
         print("[错误] 重试后仍无新闻，保留旧版晨报，不覆盖 latest.html")
-        return
+        sys.exit(1)
     print(f"共收录 {len(news)} 条新闻")
 
     os.makedirs(OUT_DIR, exist_ok=True)
