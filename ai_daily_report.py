@@ -74,12 +74,14 @@ AI_KEYWORDS = [
     "foundation model", "reasoning model", "ai助手", "ai 助手",
 ]
 
-# 新闻时效（小时）：只保留最近 N 小时内的新闻
-HOURS_BACK = 48
+# 新闻时效（小时）：只保留最近 24 小时内的新闻
+HOURS_BACK = 24
 # 每个来源最多保留条数
 MAX_PER_FEED = 10
 # 最终晨报最多展示条数（克制数量，保证每个板块都有代表性内容）
 MAX_TOTAL = 24
+# 入选最低分；不足 24 条时允许留空，不用低分新闻凑数
+MIN_SCORE = 5
 # 单一来源最多入选 3 条，英文新闻最多 6 条
 MAX_PER_SOURCE_FINAL = 3
 MAX_ENGLISH = 6
@@ -133,7 +135,7 @@ CATEGORY_QUOTAS = {
 
 # ---------------- 重磅评分 ----------------
 
-# 行业重要玩家：单条新闻的大厂光环最多 +6，避免普通大厂新闻霸榜
+# 行业重要玩家：单条新闻的大厂光环最多 +3，避免普通大厂新闻霸榜
 BIG_NAMES = [
     "openai", "chatgpt", "gpt", "sora", "谷歌", "google", "gemini", "deepmind",
     "微软", "microsoft", "copilot", "苹果", "apple", "英伟达", "nvidia", "meta",
@@ -165,8 +167,8 @@ PROMOTION_KEYWORDS = [
     "618", "优惠券", "史低", "补贴", "开箱", "上手",
 ]
 RUMOR_KEYWORDS = [
-    "据传", "传闻", "消息称", "爆料", "曝", "或将", "疑似", "reportedly",
-    "rumor", "rumour",
+    "据传", "传闻", "消息称", "爆料", "曝", "或将", "疑似", "被疑",
+    "质疑", "涉嫌", "未证实", "reportedly", "rumor", "rumour",
 ]
 
 # 重磅判定分数线：>= 此分在列表中带「重磅」角标
@@ -184,12 +186,36 @@ def is_roundup_title(title):
     ))
 
 
+def is_roundup_item(it):
+    """识别标题式早报、要闻提示、早报链接和多事件拼接标题"""
+    title = clean_text(it["title"])
+    if is_roundup_title(title):
+        return True
+    desc = clean_text(it.get("desc", ""))
+    link = it.get("link", "").lower()
+    if "要闻提示" in desc[:40] or "/zaobao/" in link:
+        return True
+    return len(re.findall(r"[；;]", title)) >= 2
+
+
+def headline_eligible(it):
+    """头条只接受已达到重磅线的非合集、非促销、非传闻消息"""
+    text = (it["title"] + " " + it.get("desc", "")).lower()
+    return (
+        it["score"] >= HOT_THRESHOLD
+        and it.get("dt") is not None
+        and not is_roundup_item(it)
+        and not any(kw in text for kw in PROMOTION_KEYWORDS)
+        and not any(kw in text for kw in RUMOR_KEYWORDS)
+    )
+
+
 def score_item(it):
-    """权威性 + 事件分量 + 跨源热度 + 时效性，并惩罚低价值内容"""
+    """权威性 + 最强事件 + 独立来源热度 + 时效性，并惩罚低价值内容"""
     text = (it["title"] + " " + it["desc"]).lower()
-    name_score = min(6, sum(3 for name in BIG_NAMES if name in text))
-    event_score = min(12, sum(w for kw, w in HOT_KEYWORDS if kw in text))
-    heat_score = min(9, it.get("heat", 0) * 3)
+    name_score = min(3, sum(3 for name in BIG_NAMES if name in text))
+    event_score = max((w for kw, w in HOT_KEYWORDS if kw in text), default=0)
+    heat_score = min(6, it.get("heat", 0) * 2)
     authority_score = SOURCE_AUTHORITY.get(it["source"], 0)
 
     freshness_score = 0
@@ -205,7 +231,7 @@ def score_item(it):
 
     score = (name_score + event_score + heat_score + authority_score
              + freshness_score)
-    if is_roundup_title(it["title"]):
+    if is_roundup_item(it):
         score -= 10
     if any(kw in text for kw in PROMOTION_KEYWORDS):
         score -= 10
@@ -483,7 +509,9 @@ def select_balanced_news(items):
         keys = event_keys(it["title"])
         keeper = next((event_keepers[k] for k in keys if k in event_keepers), None)
         if keeper is not None:
-            keeper["heat"] += 1
+            keeper_sources = keeper.setdefault("_sources", {keeper["source"]})
+            keeper_sources.update(it.get("_sources", {it["source"]}))
+            keeper["heat"] = len(keeper_sources) - 1
             keeper["score"] = score_item(keeper)
             keeper["hot"] = keeper["score"] >= HOT_THRESHOLD
             for key in keys:
@@ -504,6 +532,8 @@ def select_balanced_news(items):
 
     def try_add(it):
         nonlocal english_count
+        if it["score"] < MIN_SCORE:
+            return False
         if (id(it) in selected_ids or len(selected) >= MAX_TOTAL
                 or source_counts.get(it["source"], 0) >= MAX_PER_SOURCE_FINAL):
             return False
@@ -558,7 +588,9 @@ def collect_news():
             continue
         kept = 0
         for title, link, desc, dt in items:
-            if dt is not None and dt < cutoff:
+            if dt is not None and dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if dt is None or dt < cutoff:
                 continue
             title = strip_source_suffix(title)
             if mode == "ai" and not is_ai_related(title):
@@ -576,13 +608,15 @@ def collect_news():
                     dup = it
                     break
             if dup is not None:
-                dup["heat"] += 1
+                dup_sources = dup.setdefault("_sources", {dup["source"]})
+                dup_sources.add(name)
+                dup["heat"] = len(dup_sources) - 1
                 continue
             if nlink:
                 seen_links.add(nlink)
             all_items.append({"title": title, "link": link, "_nt": ntitle,
                               "desc": clean_summary(title, desc), "dt": dt, "source": name,
-                              "heat": 0})
+                              "heat": 0, "_sources": {name}})
             kept += 1
             if kept >= MAX_PER_FEED:
                 break
@@ -633,10 +667,12 @@ def news_card(it, idx=0):
 
 def render_html(news, now):
     weekday = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][now.weekday()]
-    ranked = sorted(news, key=lambda x: x["score"], reverse=True)
-    headlines = [it for it in ranked if it["hot"]][:TOP_HEADLINES]
-    if not headlines:
-        headlines = ranked[:TOP_HEADLINES]
+    ranked = sorted(
+        news,
+        key=lambda x: (x["score"], x["dt"].timestamp() if x["dt"] else 0),
+        reverse=True,
+    )
+    headlines = [it for it in ranked if headline_eligible(it)][:TOP_HEADLINES]
     headline_ids = {id(it) for it in headlines}
     source_count = len(set(it["source"] for it in news))
 
